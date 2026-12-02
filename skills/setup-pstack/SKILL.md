@@ -1,78 +1,129 @@
 ---
 name: setup-pstack
-description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models, then writes the per-role model rule, or in OpenCode a default `pslim` agent, overriding the skill defaults. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
+description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models, writes one config, and renders it into the rule or agents your harness reads. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
 ---
 
 # Setup pstack
 
-Write pstack's per-role model rule, or in OpenCode a primary `pslim` agent set as the default for new sessions.
+Write `~/.config/pstack/models.json`, the one place pstack's per-role models live. Then render it into what this harness reads: a Cursor rule, a Claude Code rule, or OpenCode agent files. Every other pstack skill names a role, never a model.
 
-Steps 1-5 write the rule. On OpenCode, skip them and do step 6. Step 6 is OpenCode's alone: skip it in every other harness.
+## The config
 
-## Where the rule lives
+One entry per role. An entry is a model plus its reasoning level, `inherit-parent` for the session's model, or a list of entries for a panel. A model is a family, not a slug, so the renderer owns the spelling.
 
-| Harness | Rule file | Format | A model is written as |
-| --- | --- | --- | --- |
-| Cursor | `~/.cursor/rules/pstack-models.mdc` | `.mdc` with `alwaysApply: true` | a Cursor slug, `<family>-<version>-<level>[-fast]`, such as `claude-opus-5-5-xhigh-fast` |
-| Claude Code | `~/.claude/rules/pstack-models.md` | plain markdown, no frontmatter | `<model> <level>`, such as `opus xhigh`; `model` takes `opus`, `sonnet`, `haiku`, or `fable` |
-| OpenCode | none | — | `provider/model#variant` on the agent that runs the role. Setup writes no rule: step 6 creates the default agent, and role models stay on each agent. |
+```json
+{
+  "version": 1,
+  "budget": "large",
+  "roles": {
+    "feature, refactoring": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "bug-fix": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "perf-issue": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "hillclimb": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "judgment and prose": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "arena runners": [
+      { "model": "claude-fable-5-2", "level": "high" },
+      { "model": "claude-opus-5-5", "level": "high", "variant": "fast" },
+      { "model": "gemini-4-neon", "level": "xhigh" }
+    ],
+    "arena cross-judge pool": [
+      { "model": "claude-opus-5-5", "level": "high", "variant": "fast" },
+      { "model": "gemini-4-neon", "level": "xhigh" }
+    ],
+    "swarm workers": { "model": "claude-opus-5-5", "level": "high", "variant": "fast" },
+    "interrogate reviewers": [
+      { "model": "claude-fable-5-2", "level": "high" },
+      { "model": "claude-opus-5-5", "level": "high", "variant": "fast" },
+      { "model": "gemini-4-neon", "level": "xhigh" }
+    ]
+  }
+}
+```
 
-The rest of this skill says "the rule" and "a model". Use this table to spell them.
+That block is the `large` defaults. `variant` is `fast` only for a model that has a fast variant.
+
+## Where it is read
+
+| Harness | Setup also writes | A model is spelled |
+| --- | --- | --- |
+| Cursor | `~/.cursor/rules/pstack-models.mdc`, always applied | `<model>-<level>[-fast]` |
+| Claude Code | `~/.claude/rules/pstack-models.md`, loaded every session | `<opus\|sonnet\|haiku\|fable> <level>`, and a non-Claude model becomes `inherit-parent` |
+| OpenCode | `model:` on `~/.config/opencode/agents/pslim.md` from `judgment and prose`, and on `pslim-agent.md` from `feature, refactoring` | `provider/model#variant` |
+
+On OpenCode the other roles have no agent to hold them, so they stay in the config and setup names them in its report. Runtime skills take the model from the agent they spawn, so they pass none.
 
 ## Steps
 
 ### 1. Detect available models
 
-Enumerate the models and reasoning levels this harness accepts for a subagent or an agent. That is the dependable source. If the harness also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the models they have access to. Never write a real model you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected models.
+Enumerate the models and reasoning levels this harness accepts for a subagent or an agent. That is the dependable source. If the harness also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the models they have access to. Never write a real model you have not confirmed is available. `inherit-parent` is always valid even though it is not a detected model.
 
 ### 2. Load current state
 
-The default role-to-model mapping is the role table shown in step 5 below. If the rule already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `hardest tasks`, `architect runners`, `reflect tooling`, or `why investigators`, is from a retired role. Drop it.
-
-Older defaults put another Gemini model, then `gemini-4-neon-high`, in the panel seat. So in any rule, a `gemini-4-neon-high` entry, or a `gemini-4-*` entry other than `gemini-4-neon-*`, in a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`) is an old default. Each one becomes `gemini-4-neon-xhigh`. A Gemini 4 Neon entry at any other level is the user's choice and stays. Tell the user which entries you replaced.
-
-A rule without the `# defaults: 3` line comes from an older setup. That setup wrote a line for every role, so some of its values are old defaults, not choices. Before step 3, replace these values:
-
-- An `arena cross-judge pool` list of exactly one `claude-fable-*` entry, one `claude-opus-*` entry, and one `gemini-*` entry, in any order, takes the role's step 5 list. Fable and Opus are one vendor, so the Fable entry could judge only where the Opus entry also could.
-- A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
-- If the rule has no `# defaults: 2` line either, an old slug is one that matches `grok-*`. An old slug in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers` takes the role's step 5 default. In a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old slug, in either order, takes the role's step 5 list. In any other list, each old slug becomes `claude-opus-5-5-high-fast`.
-
-Every other value is the user's choice and stays, including an old slug in any other role and every `inherit-parent` or `auto` value. Tell the user which values you replaced.
+If `~/.config/pstack/models.json` exists, read it and treat its `budget` and its roles as the current choices. Otherwise, if a rule exists at `~/.cursor/rules/pstack-models.mdc` or `~/.claude/rules/pstack-models.md`, convert each role line to a config entry, read `auto` as `inherit-parent`, and tell the user which file you migrated. Otherwise start from the defaults above. A role that is not one of the roles above is unknown to this version. Drop it and say which.
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Prefer a structured-choice question over free text. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
+**(a) Ask for a budget.** Prefer a structured-choice question over free text. Offer these three options with these exact labels, and name the current budget when the config records one. With no config, say that `large` matches the skill defaults.
 
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones Phase A of the **arena** skill defines, so Fable is its own family. Each role has a target level, which is its default's level moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set every real model in the role, panel entries included, to the role's target. If the result is not a detected model, use the same family's detected model at the highest level at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change.
+**(b) Apply it.** Build the working table from the defaults, and on a re-run keep any role you changed by family, list, or alias. Families are the ones Phase A of the **arena** skill defines, so Fable is its own family. Each role has a target level, which is its default's level moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set every entry in the role, panel entries included, to the role's target. If the result is not a detected model, use the same family's detected model at the highest level at or below the target, else mark the entry as needing a choice. `inherit-parent` does not change.
 
-In a Cursor rule, the level is the slug's last token, or the one before a trailing `fast`. So `medium` turns `claude-opus-5-5-xhigh-fast` into `claude-opus-5-5-high-fast` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-medium-fast`, and `small` turns them into `claude-opus-5-5-medium-fast` and `claude-opus-5-5-low-fast`. Opus 5.5 always runs its `-fast` slug, so every Opus 5.5 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `gemini-4-neon-xhigh`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `gemini-4-neon-xhigh`, `medium` writes `gemini-4-neon-high`, and `small` writes `gemini-4-neon-medium`.
-
-**(c) Show the roles and confirm.** Show every role with its model, marking any real model not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer a structured-choice question over free text. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. Fable and the other Claude models are one vendor. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+**(c) Show the roles and confirm.** Show every role with its model, marking any real model not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` (this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer a structured-choice question over free text. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. Fable and the other Claude models are one vendor. An `inherit-parent` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Validate
 
-Every real model written must be in the detected set and at `xhigh` or below. `inherit-parent` and `auto` always pass. If a chosen model is not available, stop and ask again.
+Every real model written must be in the detected set and at `xhigh` or below. `inherit-parent` always passes. If a chosen model is not available, stop and ask again.
 
-### 5. Write the rule
+### 5. Write the config
 
-Skip this step on OpenCode: there is no rule file, so write the agent in step 6 instead.
+Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, and one entry per role, using the same role labels pslim-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
 
-Write the rule at the path and in the format the table gives, with the `# defaults: 3` line, a `# budget` line with the chosen label and the level that label names, and one line per role, using the same labels pslim-mode uses. Overwrite the whole file so re-runs stay idempotent. The role labels and the budget are the same in every harness; only the wrapper and the model spelling change.
+```json
+{
+  "version": 1,
+  "budget": "large",
+  "roles": {
+    "feature, refactoring": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "bug-fix": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "perf-issue": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "hillclimb": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "judgment and prose": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
+    "arena runners": [
+      { "model": "claude-fable-5-2", "level": "high" },
+      { "model": "claude-opus-5-5", "level": "high", "variant": "fast" },
+      { "model": "gemini-4-neon", "level": "xhigh" }
+    ],
+    "arena cross-judge pool": [
+      { "model": "claude-opus-5-5", "level": "high", "variant": "fast" },
+      { "model": "gemini-4-neon", "level": "xhigh" }
+    ],
+    "swarm workers": { "model": "claude-opus-5-5", "level": "high", "variant": "fast" },
+    "interrogate reviewers": [
+      { "model": "claude-fable-5-2", "level": "high" },
+      { "model": "claude-opus-5-5", "level": "high", "variant": "fast" },
+      { "model": "gemini-4-neon", "level": "xhigh" }
+    ]
+  }
+}
+```
 
-Cursor shape:
+### 6. Render it
+
+Write the artifact this harness reads from the config. It is generated, so a change made here is lost on the next run; edit the config instead.
+
+**Cursor.** Write `~/.cursor/rules/pstack-models.mdc` with `alwaysApply: true`, a `# budget` line with the chosen label and the level that label names, and one line per role. Spell each entry as `<model>-<level>[-fast]`, each list comma-separated, and `inherit-parent` as written. Shape:
 
 ```
 ---
 description: pstack per-role model choices (overrides skill defaults)
 alwaysApply: true
 ---
-# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent model and spawn a general worker). Alias entries in a panel list still count toward its fan-out.
-# defaults: 3
+# Generated by /setup-pstack from ~/.config/pstack/models.json. Edit that file and rerun; do not edit this one.
+# `inherit-parent` as a value: the role runs on the parent chat model (omit the subagent model and spawn a general worker). Alias entries in a panel list still count toward its fan-out.
 # budget: large (xhigh)
 feature, refactoring: claude-opus-5-5-xhigh-fast
 bug-fix: claude-opus-5-5-xhigh-fast
@@ -85,12 +136,11 @@ swarm workers: claude-opus-5-5-high-fast
 interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
 ```
 
-Claude Code shape, the same roles with no frontmatter and each model as `<model> <level>`. Gemini has no model there, so its seat is `inherit-parent`:
+**Claude Code.** Write `~/.claude/rules/pstack-models.md` with no frontmatter, the comment lines, the `# budget` line, and one line per role. Spell a Claude family as `opus`, `sonnet`, `haiku`, or `fable`, followed by its level. A non-Claude model becomes `inherit-parent`, so the role runs on the session model. Shape:
 
 ```
-# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent model and spawn a general worker). Alias entries in a panel list still count toward its fan-out.
-# defaults: 3
+# Generated by /setup-pstack from ~/.config/pstack/models.json. Edit that file and rerun; do not edit this one.
+# `inherit-parent` as a value: the role runs on the parent chat model (omit the subagent model and spawn a general worker). Alias entries in a panel list still count toward its fan-out.
 # budget: large (xhigh)
 feature, refactoring: opus xhigh
 bug-fix: opus xhigh
@@ -103,16 +153,13 @@ swarm workers: opus high
 interrogate reviewers: fable high, opus high, inherit-parent
 ```
 
-### 6. Make pslim the default agent (OpenCode)
-
-OpenCode keeps the model per session and the default agent in its config, so this step makes no model choice.
-
-**(a) Write the agent.** Write `~/.config/opencode/agents/pslim.md`, creating `agents/` if it is missing. Overwrite the whole file so re-runs stay idempotent. Leave out `model:`, so the agent keeps the model the session already has.
+**OpenCode.** Resolve each rendered model to `provider/model` from the detected set. Append `#<level>` where the model exposes levels, and keep `variant: fast` only when the detected id carries it; otherwise drop it. If two providers offer the same model, ask. Then write `~/.config/opencode/agents/pslim.md`, creating `agents/` if it is missing, with `model:` from `judgment and prose` and the body below. Set or replace the `model:` line on `~/.config/opencode/agents/pslim-agent.md` from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Skip that file when it is missing, and say so. Then edit `~/.config/opencode/opencode.jsonc`, or `opencode.json` beside it, adding or replacing the top-level `"default_agent": "pslim"` entry while keeping `$schema`, every other key, and any comments. If neither file exists, create `opencode.jsonc` with only `$schema` and `default_agent`. The other roles have no agent, so they stay in the config; name them in the report.
 
 ```markdown
 ---
 description: pslim's agent style: concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work.
 mode: primary
+model: <provider>/<model>#<level>
 ---
 
 Load the `pslim-mode` skill by its id, `pslim-mode`, before answering the first message, and follow it for the whole session. It is hidden from the advertised skill list, so the `skill` tool may not offer it; if the id does not load, read `pslim-mode/SKILL.md` under `~/.config/opencode/skills/`, or under the project's `.agents/skills/` for a project install, and treat it as loaded.
@@ -120,15 +167,11 @@ Load the `pslim-mode` skill by its id, `pslim-mode`, before answering the first 
 Restate the user's goal and the smallest change that meets it, then proceed. Name each principle that shaped a decision and the choice it changed.
 ```
 
-**(b) Make it the default.** Edit the global config in place: `~/.config/opencode/opencode.jsonc` if it exists, else `opencode.json` in the same folder. Add or replace the top-level `"default_agent": "pslim"` entry, keeping `$schema`, every other key, and any comments. Never rewrite the whole file. If neither file exists, create `~/.config/opencode/opencode.jsonc` with only `$schema` and `default_agent`.
-
-**(c) Report.** Name both files and say that new sessions start in `pslim`, with no restart, because OpenCode reloads config on save. A session that already stored another agent keeps it; there, pick `pslim` from the agent list or ask for `@pslim-mode`.
-
-Skipped in Cursor: make a default agent. Cursor keeps the mode per chat and has no config file a skill can write for it. Skipped in Claude Code: make a default agent. Claude Code offers subagents but no selectable default primary agent.
+Skipped in Cursor: render OpenCode agents. Cursor reads the rule. Skipped in Claude Code: render OpenCode agents. Claude Code reads the rule. Skipped in OpenCode: render a rule file. OpenCode reads agent models.
 
 ### 7. Confirm
 
-Tell the user the rule was written and that it applies to new sessions. On OpenCode, tell them the `pslim` agent and the default were written instead. Re-running this skill updates both.
+Tell the user the config was written and which artifact this harness now reads. Say that the rendered rule or agents apply to new sessions, and that OpenCode reloads config on save. Re-running this skill updates both. A session that already stored another agent keeps it; there, pick `pslim` from the agent list or ask for `@pslim-mode`.
 
 ### 8. Offer a verification skill (optional)
 

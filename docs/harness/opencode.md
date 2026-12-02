@@ -26,11 +26,11 @@ The [setup guide](../guide/01-setup.md#install-the-plugin) has the commands. In 
 | A role line (`feature, refactoring`, `swarm workers`, and so on) | The `model:` line on the agent that runs that role. |
 | A model name (Opus 5.5, Fable 5.2, Gemini 4 Neon) | The provider's id for it, `provider/model`, with `#variant` where it exposes reasoning levels, such as `anthropic/claude-opus-5-5#xhigh`. |
 | A Cursor slug (`claude-opus-5-5-xhigh-fast`) | Never pass it to OpenCode. Translate it to the provider id and variant, or omit the model. |
-| `auto` or `inherit-parent` | Omit `model`, so the agent inherits the session model. |
+| `inherit-parent` | Omit `model`, so the agent inherits the session model. |
 | One model per panel seat | One agent per model. The spawn names an agent, not a model, so a three-model panel needs three agents. |
 | "The harness's top reasoning level" | The highest variant your provider exposes for that model. |
 
-The workflow skills read `~/.cursor/rules/pstack-models.mdc` for per-role overrides. Until that path becomes harness-neutral, either write the same file by hand (it is plain text, one `role: model` line each) or ignore it and keep each skill's defaults.
+The workflow skills read `~/.config/pstack/models.json` for per-role choices. `/setup-pstack` writes it, then puts the roles that have an agent on that agent's `model:` line. The rest stay in the config, and the skill names them in its report. A role with no entry runs on the session model.
 
 ## Skills and discovery
 
@@ -50,7 +50,7 @@ Point its fallback skill search at the installed skills root (`~/.config/opencod
 
 There is no `~/.cursor/rules/` equivalent. OpenCode reads `AGENTS.md` from the project, `~/.config/opencode/AGENTS.md` globally, and any paths listed in the `instructions` array.
 
-`/setup-pstack` has no rule file to write. Its steps 1-5 build and spell the per-role rule, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. Step 6 does apply: it writes `~/.config/opencode/agents/pslim.md`, a `primary` agent whose body loads `pslim-mode` by id, and sets `"default_agent": "pslim"` in `~/.config/opencode/opencode.json(c)` without touching the other keys. New sessions then start in that agent; a session that already stored another agent keeps it. Role models are not written, so set `model:` on `pslim-agent`, on `pslim`, and on any other agent with the Models table above.
+`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The OpenCode render does apply: it writes `~/.config/opencode/agents/pslim.md`, a `primary` agent whose body loads `pslim-mode` by id, sets its `model:` from `judgment and prose`, sets `model:` on `pslim-agent` from `feature, refactoring`, and sets `"default_agent": "pslim"` in `~/.config/opencode/opencode.json(c)` without touching the other keys. New sessions then start in that agent; a session that already stored another agent keeps it. The other roles have no agent, so they stay in the config.
 
 ## Transcripts
 
