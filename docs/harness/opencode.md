@@ -70,3 +70,4 @@ When a step needs one, write one line, `Skipped in OpenCode: <step>. <reason>.`,
 | Plan Mode | The built-in `plan` agent. |
 | `/create-skill` | The [authoring playbook](../../skills/pslim-mode/playbooks/authoring-a-skill.md). |
 | `cursor-team-kit` skills (`/deslop`, `control-*`) | Use pstack's `unslop` and `no-comments`, and drive the app with a verification skill. |
+| `make-bot-ui`, `automate-me`, `recall`, `reflect` | Cursor extras. Skip installing them; if present, skip each with the line. They read Cursor transcripts, write under `.cursor/skills/`, or need Cursor Automations. |
