@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect.
+description: Cursor only. Mine the active Cursor transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect.
 disable-model-invocation: true
 ---
 
@@ -14,4 +14,4 @@ Keep a finding only if it will still hold in six months, would change what a fut
 
 Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog, and wait for approval before editing any skill.
 
-Never edit a skill under `plugins/cache/`. Before approval, show its destination, `.cursor/skills/<skill>/` or `~/.cursor/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.
+Never edit the installed pstack copy. Before approval, show its destination, the project skills root or the user skills root from the [skills lookup](https://github.com/shahrin014/pstack-slim/blob/main/docs/harness/lookups.md#skills-roots). After approval, copy the skill folder there and edit the copy. Never open a PR or push.

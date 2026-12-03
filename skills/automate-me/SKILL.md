@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via create-skill or the authoring playbook, plus unslop, optionally pulling fresh evidence from recent transcripts."
+description: "Cursor only. Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via create-skill or the authoring playbook, plus unslop, optionally pulling fresh evidence from recent transcripts."
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,7 @@ This skill orchestrates three others: an inline mining pass (see step 1), Cursor
 
 ### 0. Check for an existing skill
 
-Look recursively for `.cursor/skills/**/*-mode/SKILL.md` and `~/.cursor/skills/*-mode/SKILL.md` matching the user's handle. Mode skills can live in a personal category directory (`.cursor/skills/<handle>/`), not only at the top level. If one exists, confirm intent with a structured-choice question (unless they already said "update my skill" or similar):
+Look recursively for `<project-skills-root>/**/*-mode/SKILL.md` and `<user-skills-root>/*-mode/SKILL.md` matching the user's handle. Mode skills can live in a personal category directory (`<project-skills-root>/<handle>/`), not only at the top level. Resolve both roots with the [skills lookup](https://github.com/shahrin014/pstack-slim/blob/main/docs/harness/lookups.md#skills-roots). If one exists, confirm intent with a structured-choice question (unless they already said "update my skill" or similar):
 
 - Update the existing skill (default for repeat runs)
 - Start fresh (rare, ask why before doing it)
@@ -26,7 +26,7 @@ Update mode changes the rest of the flow:
 
 ### 1. Mine their history
 
-Locate the active workspace's transcripts before fanning out. The system prompt names the workspace's `agent-transcripts/` directory. Use only that path. Don't glob across `~/.cursor/projects/*/`. That crosses workspace boundaries and reads private chats from unrelated projects.
+Locate the active workspace's transcripts before fanning out. The system prompt names the transcript, and the [transcript lookup](https://github.com/shahrin014/pstack-slim/blob/main/docs/harness/lookups.md#transcripts) maps it per harness. Use only that workspace's records. Don't glob across other workspaces' transcript folders. That crosses workspace boundaries and reads private chats from unrelated projects.
 
 Survey recent agent conversations within that scope for recurring patterns. Run multiple parallel subagents across slices of history (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Pick each subagent's reasoning level for the job, per the Subagents section of the **pslim-mode** skill. Each slice mining subagent reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
 
@@ -66,7 +66,7 @@ The **pslim-mode** skill shows the shape. Read it for granularity. Don't copy it
 
 Use Cursor's built-in `create-skill` skill, or the authoring playbook where it is absent, to author the skill. Placement:
 
-- Path: preserve an existing mode skill's category. For a new mode, use `.cursor/skills/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle. Otherwise default to `.cursor/skills/<handle>-mode/SKILL.md` in the project (or `~/.cursor/skills/<handle>-mode/` if the user prefers a personal skill).
+- Path: preserve an existing mode skill's category. For a new mode, use `<project-skills-root>/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle. Otherwise default to `<project-skills-root>/<handle>-mode/SKILL.md`, or the matching folder under the user skills root when the user prefers a personal skill. The [skills lookup](https://github.com/shahrin014/pstack-slim/blob/main/docs/harness/lookups.md#skills-roots) names both roots.
 - Handle: the user's first name or chosen identifier.
 - Frontmatter `description`: trigger on their name + `/<handle>-mode` + "work in their style", not on generic keywords like "write code" or "review PR".
 - Frontmatter formatting: follow `create-skill`'s YAML rules, or the authoring playbook's where `create-skill` is absent. Keep `description` as one YAML scalar. Quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it.

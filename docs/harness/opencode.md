@@ -34,7 +34,7 @@ The workflow skills read `~/.config/pstack/models.json` for per-role choices. `/
 
 ## Skills and discovery
 
-OpenCode discovers skills from `.opencode/skills`, `.agents/skills`, and `.claude/skills` in the project, and from `~/.config/opencode/skills`, `~/.agents/skills`, and `~/.claude/skills` globally. `npx skills add … -a opencode -g` writes the global one.
+OpenCode discovers skills from the project and user roots in the [skills lookup](lookups.md#skills-roots). `npx skills add … -a opencode -g` writes the user root.
 
 Load a skill yourself by mentioning `@pslim-mode`. `disable-model-invocation: true` is honored, so pstack's mode and help skills stay out of the model's advertised list but still load by id.
 
@@ -54,7 +54,7 @@ There is no `~/.cursor/rules/` equivalent. OpenCode reads `AGENTS.md` from the p
 
 ## Transcripts
 
-OpenCode keeps sessions in its own store rather than in JSONL transcripts. `opencode debug paths db` names the database, and `opencode api` reads session and message data. Do not look under `~/.cursor/projects` or `~/.claude/projects`.
+OpenCode keeps sessions in its own store rather than in JSONL transcripts. The [transcript lookup](lookups.md#transcripts) names how to read it. Do not look under another harness's project folders.
 
 ## Cursor-only features
 
@@ -70,3 +70,4 @@ When a step needs one, write one line, `Skipped in OpenCode: <step>. <reason>.`,
 | Plan Mode | The built-in `plan` agent. |
 | `/create-skill` | The [authoring playbook](../../skills/pslim-mode/playbooks/authoring-a-skill.md). |
 | `cursor-team-kit` skills (`/deslop`, `control-*`) | Use pstack's `unslop` and `no-comments`, and drive the app with a verification skill. |
+| `make-bot-ui`, `automate-me`, `recall`, `reflect` | Cursor extras. Skip installing them; if present, skip each with the line. They read Cursor transcripts, write under `.cursor/skills/`, or need Cursor Automations. |
