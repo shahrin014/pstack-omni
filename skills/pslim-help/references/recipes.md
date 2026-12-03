@@ -43,6 +43,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 ## Away and back
 
 - `/pslim-mode im going to bed. <goal> in a fresh worktree off <base>. done means <checks>. keep a decision log. don't ask me before committing. /loop until done. if you're truly stuck after a few hours, stop and write up why.`
+  `/loop` there is Cursor's built-in. Where it is absent, replace it with a cron or systemd timer, or a loop inside the session.
 - `/show-me-your-work catch me up on what you did last night.` Read its Attention section first.
 - `/ketchup` catches you up on this chat since your last message and lists every call that waits on you.
 - `/pslim-mode full autopilot on this queue. each item is independent.`

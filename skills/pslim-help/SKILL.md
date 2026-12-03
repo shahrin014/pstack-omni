@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 Answer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.
 
-A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`pslim-mode`](../pslim-mode/SKILL.md), do the work under it, and mention once that a Custom Mode keeps it on.
+A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`pslim-mode`](../pslim-mode/SKILL.md), do the work under it, and mention once that a Custom Mode, or a primary agent in other harnesses, keeps it on.
 
-This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/cursor/plugins/blob/main/pstack/` followed by its path.
+This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/shahrin014/pstack-slim/blob/main/` followed by its path.
 
 ## Find out what they need
 
@@ -45,7 +45,7 @@ If cost is the worry, say where the tokens go and how to spend fewer. pstack spe
 
 pstack is built for Cursor, and it also installs in Claude Code with `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. There, each command takes a `pstack:` prefix, such as `/pstack:pslim-mode`. The [Claude Code adapter](https://github.com/shahrin014/pstack-slim/blob/main/docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
 
-Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/pslim-mode`, `/how`, and `/teach`, spawn subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there.
+Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/pslim-mode`, `/how`, and `/teach`, spawn subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there. Elsewhere, a primary agent stands in for a Custom Mode, and a cron or systemd timer, or a loop inside the session, stands in for `/loop`.
 
 ## Start a task with `/pslim-mode`
 
@@ -54,8 +54,8 @@ Other tools can read the skills, because they use the Agent Skills format. But m
 Whether `/pslim-mode` stays on depends on how the user starts it:
 
 - Enter on `/pslim-mode` attaches the skill to one message. It fades as the chat moves on.
-- Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode. It stays in context every turn until the user exits the mode, and it stays out of casual turns.
-- Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/pslim-mode`.
+- Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode; in other harnesses, use a primary agent. It stays in context every turn until the user exits the mode, and it stays out of casual turns.
+- Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/pslim-mode` or a primary agent.
 
 Link [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, "new task" makes the mode match a fresh playbook. `/pslim-mode` already uses `pslim-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it as a `pslim-agent`.
 
@@ -78,7 +78,7 @@ The default answer is `/pslim-mode`, which runs most of the others when its step
 | Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |
 | Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |
 | Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |
-| Run parallel checks over slices, or race workers, as cloud agents | [`/swarm`](../swarm/SKILL.md) |
+| Run parallel checks over slices, or race workers, as cloud agents, or local worktrees where cloud agents are unavailable | [`/swarm`](../swarm/SKILL.md) |
 | Have different models review a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |
 | Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
@@ -113,8 +113,8 @@ Close calls:
 
 Not in pstack:
 
-- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.
-- `/loop` and `/create-skill` are Cursor built-ins.
+- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin. Without it, use **unslop**, **no-comments**, and a verification skill.
+- `/loop` and `/create-skill` are Cursor built-ins. Elsewhere, use a cron or systemd timer or an in-session loop, and the authoring playbook.
 - pstack has no `/orchestrate` skill. If the slash menu shows `/orchestrate`, another plugin provides it.
 
 ## Playbooks and principles
@@ -130,7 +130,7 @@ Playbooks are step lists inside `/pslim-mode`, not skills, so they have no slash
 
 Without `/pslim-mode`, a phrase such as "babysit this pr" can start the harness's own skill for the same job instead. The Playbooks section of [`pslim-mode`](../pslim-mode/SKILL.md) lists every playbook. [Guide page 6](https://github.com/shahrin014/pstack-slim/blob/main/docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
 
-pstack has no planning skill. Cursor's Plan Mode works alongside it. For work that spans phases or stacked PRs, asking `/pslim-mode` for a plan runs the [Multi-phase plan playbook](../pslim-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
+pstack has no planning skill. Cursor's Plan Mode, or the harness's built-in plan agent, works alongside it. For work that spans phases or stacked PRs, asking `/pslim-mode` for a plan runs the [Multi-phase plan playbook](../pslim-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
 
 Principles are one-rule skills that `/pslim-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." Typing `/principle-<name>` still loads one on demand. [Guide page 8](https://github.com/shahrin014/pstack-slim/blob/main/docs/guide/08-principles.md) lists them.
 
@@ -138,13 +138,13 @@ Principles are one-rule skills that `/pslim-mode` reads and cites in its replies
 
 | Symptom | Fix |
 |---|---|
-| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode, or start each task with `/pslim-mode`. |
+| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode or a primary agent, or start each task with `/pslim-mode`. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
 | A new model choice had no effect | The rule from `/setup-pstack` applies to new chats. Start one. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
 | A skill didn't load on its own | Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/pslim-mode` runs them, and it doesn't run every skill. |
-| Parallel agents overwrote each other | Give each agent its own worktree, or run them as cloud agents, which each get their own machine. |
-| An overnight run moved but finished nothing | `/loop` needs a check that can pass or fail, not a duration. See [guide page 7](https://github.com/shahrin014/pstack-slim/blob/main/docs/guide/07-overnight.md). |
+| Parallel agents overwrote each other | Give each agent its own worktree, or run them as cloud agents where available, which each get their own machine. |
+| An overnight run moved but finished nothing | `/loop` needs a check that can pass or fail, not a duration; where `/loop` is absent, give the same check to a cron or systemd timer or an in-session loop. See [guide page 7](https://github.com/shahrin014/pstack-slim/blob/main/docs/guide/07-overnight.md). |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |
 
 For a run that drifts, [`references/prompting.md`](references/prompting.md) has one-line steers. [Guide page 10](https://github.com/shahrin014/pstack-slim/blob/main/docs/guide/10-recipes-and-pitfalls.md) has more pitfalls and the recipes worth copying.
