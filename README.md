@@ -43,6 +43,8 @@ npx skills add shahrin014/pstack-slim -a opencode -g --skill '*' -y
 
 that installs the skills. opencode loads them by id, so ask for `@pslim-mode` where cursor takes `/pslim-mode`. the [setup page](./docs/guide/01-setup.md#install-the-plugin) adds the `pslim-agent` subagent opencode needs, and covers what does not carry over from cursor.
 
+or, to install the skills *and* the `pslim-agent` subagent in one shot and to track updates, use the [pstack-slim-opencode](https://github.com/shahrin014/pstack-slim-opencode) adapter as an opencode git plugin. it syncs the same `skills/` and `agents/` here directly, project-locally or globally, and updates them from a chosen branch, tag, or commit. installing that adapter does not prevent you from also using the `npx skills add` path above; they write to the same directories and the adapter only owns what it wrote.
+
 ## get started
 
 two steps:
