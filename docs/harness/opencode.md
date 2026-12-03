@@ -4,13 +4,13 @@ pstack skills describe operations rather than one tool's names. OpenCode spells 
 
 ## Install
 
-The [setup guide](../guide/01-setup.md#install-the-plugin) has the commands. In short: `npx skills add shahrin014/pstack-slim -a opencode -g` installs the skills globally, then install `pslim-agent` into `~/.config/opencode/agents/` with `mode: subagent` and its Cursor `model:` line removed, so the subagent inherits the session model.
+The [setup guide](../guide/01-setup.md#install-the-plugin) has the commands. In short: `npx skills add shahrin014/pstack-slim -a opencode -g` installs the skills globally, then install `pslim` into `~/.config/opencode/agents/` with `mode: subagent` and its Cursor `model:` line removed, so the subagent inherits the session model.
 
 ## Tools
 
 | Operation in a skill | OpenCode |
 | --- | --- |
-| Spawn a subagent | The `subagent` tool, naming an agent id such as `pslim-agent`. Subagents are child sessions and always run in the background. |
+| Spawn a subagent | The `subagent` tool, naming an agent id such as `pslim`. Subagents are child sessions and always run in the background. |
 | A read-only subagent | Deny `edit` and `shell` in that agent's `permissions`, or set them to `ask`. |
 | An isolated checkout | Create a `git worktree` in the brief. OpenCode has no cloud environment. |
 | Ask with structured choices | The session's question tool when it has one, otherwise plain text with lettered options. |
@@ -42,7 +42,7 @@ Slash commands are a separate registry: `.opencode/commands/*.md` are prompt tem
 
 ## Subagents
 
-`pslim-agent` is an agent file, not a skill; the setup guide registers it. `mode: subagent` is required. The Cursor fields `is_background` and `model` do not apply: background is the default, and the model comes from the agent's own `model:` line or the session.
+`pslim` is an agent file, not a skill; the setup guide registers it. `mode: subagent` is required. The Cursor fields `is_background` and `model` do not apply: background is the default, and the model comes from the agent's own `model:` line or the session.
 
 Point its fallback skill search at the installed skills root (`~/.config/opencode/skills`) instead of `~/.cursor/plugins`.
 
@@ -50,7 +50,7 @@ Point its fallback skill search at the installed skills root (`~/.config/opencod
 
 There is no `~/.cursor/rules/` equivalent. OpenCode reads `AGENTS.md` from the project, `~/.config/opencode/AGENTS.md` globally, and any paths listed in the `instructions` array.
 
-`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The OpenCode render does apply: it writes `~/.config/opencode/agents/pslim.md`, a `primary` agent whose body loads `pslim-mode` by id, sets its `model:` from `judgment and prose`, sets `model:` on `pslim-agent` from `feature, refactoring`, and sets `"default_agent": "pslim"` in `~/.config/opencode/opencode.json(c)` without touching the other keys. New sessions then start in that agent; a session that already stored another agent keeps it. The other roles have no agent, so they stay in the config.
+`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The OpenCode render does apply: it sets `model:` on the installed `pslim` subagent (`~/.config/opencode/agents/pslim.md`, from the repo's `agents/pslim.md`) from `feature, refactoring`. It does not create its own agent and sets no `default_agent`; `pslim` is a `mode: subagent` delegate, so a session gets the pslim style by asking for `@pslim-mode`. The other roles have no agent, so they stay in the config.
 
 ## Transcripts
 

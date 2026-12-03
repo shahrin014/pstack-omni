@@ -41,9 +41,9 @@ in opencode:
 npx skills add shahrin014/pstack-slim -a opencode -g --skill '*' -y
 ```
 
-that installs the skills. opencode loads them by id, so ask for `@pslim-mode` where cursor takes `/pslim-mode`. the [setup page](./docs/guide/01-setup.md#install-the-plugin) adds the `pslim-agent` subagent opencode needs, and covers what does not carry over from cursor.
+that installs the skills. opencode loads them by id, so ask for `@pslim-mode` where cursor takes `/pslim-mode`. the [setup page](./docs/guide/01-setup.md#install-the-plugin) adds the `pslim` subagent opencode needs, and covers what does not carry over from cursor.
 
-or, to install the skills *and* the `pslim-agent` subagent in one shot and to track updates, use the [pstack-slim-opencode](https://github.com/shahrin014/pstack-slim-opencode) adapter as an opencode git plugin. it syncs the same `skills/` and `agents/` here directly, project-locally or globally, and updates them from a chosen branch, tag, or commit. installing that adapter does not prevent you from also using the `npx skills add` path above; they write to the same directories and the adapter only owns what it wrote.
+or, to install the skills *and* the `pslim` subagent in one shot and to track updates, use the [pstack-slim-opencode](https://github.com/shahrin014/pstack-slim-opencode) adapter as an opencode git plugin. it syncs the same `skills/` and `agents/` here directly, project-locally or globally, and updates them from a chosen branch, tag, or commit. installing that adapter does not prevent you from also using the `npx skills add` path above; they write to the same directories and the adapter only owns what it wrote.
 
 ## get started
 
@@ -224,13 +224,13 @@ help:              /pslim-help which skill should i use to review this branch?
 
 </details>
 
-## the `pslim-agent` and Comment Sicko subagents
+## the `pslim` and Comment Sicko subagents
 
 [`/pslim-mode`](./skills/pslim-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.
 
-pstack also ships the [`pslim-agent`](./agents/pslim-agent.md) subagent as the wrapper for delegates spawned during a run. it reads `pslim-mode` in full, including its inline principles index, before doing any work. substituting a general worker skips that read and drifts. do not spawn `pslim-agent` to run the playbook itself.
+pstack also ships the [`pslim`](./agents/pslim.md) subagent as the wrapper for delegates spawned during a run. it reads `pslim-mode` in full, including its inline principles index, before doing any work. substituting a general worker skips that read and drifts. do not spawn `pslim` to run the playbook itself.
 
-[`/pslim-mode`](./skills/pslim-mode/SKILL.md) and the [`pslim-agent`](./agents/pslim-agent.md) subagent route through the same wrapper.
+[`/pslim-mode`](./skills/pslim-mode/SKILL.md) and the [`pslim`](./agents/pslim.md) subagent route through the same wrapper.
 
 pstack also ships [Comment Sicko](./agents/comment-sicko.md), a read-only comment reviewer available as the `comment-sicko` subagent. usually invoke it through [`/no-comments`](./skills/no-comments/SKILL.md), not directly.
 

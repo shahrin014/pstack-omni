@@ -17,8 +17,8 @@ pstack skills describe operations rather than one tool's names: spawn a subagent
 | Cursor | Claude Code |
 | --- | --- |
 | `subagent_type: generalPurpose` | `subagent_type: "general-purpose"` |
-| `pslim-agent`, `comment-sicko` | `pstack:pslim-agent`, `pstack:comment-sicko` |
-| The `model:` line in `pslim-agent`'s file | It holds a Cursor slug. Pass `model` and `effort` on every `Agent` call that spawns `pstack:pslim-agent`, mapped with the Models table, so that slug never reaches the API. |
+| `pslim`, `comment-sicko` | `pstack:pslim`, `pstack:comment-sicko` |
+| The `model:` line in `pslim`'s file | It holds a Cursor slug. Pass `model` and `effort` on every `Agent` call that spawns `pstack:pslim`, mapped with the Models table, so that slug never reaches the API. |
 | `readonly: true` | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
 | `readonly: false` | `general-purpose`. It keeps the session's MCP servers. |
 | `environment: "cloud"` | `isolation: "worktree"`. Name the branch or commit the worker checks out. |

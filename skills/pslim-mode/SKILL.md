@@ -8,7 +8,7 @@ color: yellow
 
 # Pslim mode
 
-Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `pslim-agent` prompt.
+Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `pslim` prompt.
 
 ## Non-negotiables
 
@@ -17,7 +17,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any agent, whether a subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `pslim-agent`.
+- Starting any agent, whether a subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `pslim`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -83,7 +83,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use the `pslim-agent` subagent for any subagent you spawn directly inside a playbook step.** The chat that receives `/pslim-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own agent. Respect it. If the session has no subagent tool, do the step yourself and say so once.
+**Use the `pslim` subagent for any subagent you spawn directly inside a playbook step.** The chat that receives `/pslim-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own agent. Respect it. If the session has no subagent tool, do the step yourself and say so once.
 
 **Defaults for every spawn.** Background by default, read-only when the brief makes no writes (read-only subagents get no MCP servers), file pointers rather than inlined context, and an explicit model per role, Project workers included. `/setup-pstack` writes `~/.config/pstack/models.json`, and in Cursor and Claude Code renders it to `~/.cursor/rules/pstack-models.mdc` or `~/.claude/rules/pstack-models.md`, whose role lines the routed skills (`arena`, `swarm`, `interrogate`) read. A role with no entry, or no config at all, runs on the session model, so tell the user once per session that `/setup-pstack` sets per-role models. A role of `inherit-parent` also runs on the session model, so omit the model and spawn a general worker. Each code playbook reads its own role (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. On OpenCode the model comes from the agent you spawn, so pass none.
 

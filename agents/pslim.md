@@ -1,6 +1,6 @@
 ---
-name: pslim-agent
-description: Delegate subagent for code-writing and helper tasks spawned during a `/pslim-mode` run. Use for delegates, not as the runner for `/pslim-mode` itself. Spawn a fresh `pslim-agent` for each new task, and resume one only in the strict cases that pslim-mode's Subagents section names. Reads the `pslim-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting a general worker agent skips that read and drifts.
+name: pslim
+description: Delegate subagent for code-writing and helper tasks spawned during a `/pslim-mode` run. Use for delegates, not as the runner for `/pslim-mode` itself. Spawn a fresh `pslim` for each new task, and resume one only in the strict cases that pslim-mode's Subagents section names. Reads the `pslim-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting a general worker agent skips that read and drifts.
 is_background: true
 model: claude-opus-5-5-xhigh-fast
 ---

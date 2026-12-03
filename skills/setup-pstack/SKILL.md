@@ -48,7 +48,7 @@ That block is the `large` defaults. `variant` is `fast` only for a model that ha
 | --- | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc`, always applied | `<model>-<level>[-fast]` |
 | Claude Code | `~/.claude/rules/pstack-models.md`, loaded every session | `<opus\|sonnet\|haiku\|fable> <level>`, and a non-Claude model becomes `inherit-parent` |
-| OpenCode | `model:` on `~/.config/opencode/agents/pslim.md` from `judgment and prose`, and on `pslim-agent.md` from `feature, refactoring` | `provider/model#variant` |
+| OpenCode | `model:` on the repo's `agents/pslim.md` (the `pslim` subagent) from `feature, refactoring` | `provider/model#variant` |
 
 On OpenCode the other roles have no agent to hold them, so they stay in the config and setup names them in its report. Runtime skills take the model from the agent they spawn, so they pass none.
 
@@ -153,25 +153,13 @@ swarm workers: opus high
 interrogate reviewers: fable high, opus high, inherit-parent
 ```
 
-**OpenCode.** Resolve each rendered model to `provider/model` from the detected set. Append `#<level>` where the model exposes levels, and keep `variant: fast` only when the detected id carries it; otherwise drop it. If two providers offer the same model, ask. Then write `~/.config/opencode/agents/pslim.md`, creating `agents/` if it is missing, with `model:` from `judgment and prose` and the body below. Set or replace the `model:` line on `~/.config/opencode/agents/pslim-agent.md` from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Skip that file when it is missing, and say so. Then edit `~/.config/opencode/opencode.jsonc`, or `opencode.json` beside it, adding or replacing the top-level `"default_agent": "pslim"` entry while keeping `$schema`, every other key, and any comments. If neither file exists, create `opencode.jsonc` with only `$schema` and `default_agent`. The other roles have no agent, so they stay in the config; name them in the report.
-
-```markdown
----
-description: pslim's agent style: concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work.
-mode: primary
-model: <provider>/<model>#<level>
----
-
-Load the `pslim-mode` skill by its id, `pslim-mode`, before answering the first message, and follow it for the whole session. It is hidden from the advertised skill list, so the `skill` tool may not offer it; if the id does not load, read `pslim-mode/SKILL.md` under `~/.config/opencode/skills/`, or under the project's `.agents/skills/` for a project install, and treat it as loaded.
-
-Restate the user's goal and the smallest change that meets it, then proceed. Name each principle that shaped a decision and the choice it changed.
-```
+**OpenCode.** Resolve each rendered model to `provider/model` from the detected set. Append `#<level>` where the model exposes levels, and keep `variant: fast` only when the detected id carries it; otherwise drop it. If two providers offer the same model, ask. Then ensure the repo's `agents/pslim.md` is installed as `~/.config/opencode/agents/pslim.md` — the setup guide's `curl` does this, and setup does not create its own agent, it uses that file. Set or replace the `model:` line on that file from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Skip it when the file is missing, and say so. Do not set a `default_agent`: `pslim` is a `mode: subagent` delegate, so it cannot be the default agent. A session gets the pslim style by asking for `@pslim-mode`. The other roles have no agent, so they stay in the config; name them in the report.
 
 Skipped in Cursor: render OpenCode agents. Cursor reads the rule. Skipped in Claude Code: render OpenCode agents. Claude Code reads the rule. Skipped in OpenCode: render a rule file. OpenCode reads agent models.
 
 ### 7. Confirm
 
-Tell the user the config was written and which artifact this harness now reads. Say that the rendered rule or agents apply to new sessions, and that OpenCode reloads config on save. Re-running this skill updates both. A session that already stored another agent keeps it; there, pick `pslim` from the agent list or ask for `@pslim-mode`.
+Tell the user the config was written and which artifact this harness now reads. Say that the rendered rule or agents apply to new sessions, and that OpenCode reloads config on save. Re-running this skill updates both. A session gets the pslim style by asking for `@pslim-mode`.
 
 ### 8. Offer a verification skill (optional)
 

@@ -24,7 +24,7 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No `~/.config/pstack/models.json`, or the rule or agents it renders, means `/setup-pstack` hasn't run for this user, so every role runs on the session model. In OpenCode, a missing `~/.config/opencode/agents/pslim.md` also means new sessions start in the built-in agent.
+- No `~/.config/pstack/models.json`, or the rule or agents it renders, means `/setup-pstack` hasn't run for this user, so every role runs on the session model. In OpenCode, `pslim` is a `mode: subagent` delegate, never the default agent, so a session gets the pslim style only by asking for `@pslim-mode`.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
@@ -57,7 +57,7 @@ Whether `/pslim-mode` stays on depends on how the user starts it:
 - Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode; in other harnesses, use a primary agent. It stays in context every turn until the user exits the mode, and it stays out of casual turns.
 - Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/pslim-mode` or a primary agent.
 
-Link [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, "new task" makes the mode match a fresh playbook. `/pslim-mode` already uses `pslim-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it as a `pslim-agent`.
+Link [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, "new task" makes the mode match a fresh playbook. `/pslim-mode` already uses `pslim` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it as a `pslim`.
 
 ## Pick a skill
 
