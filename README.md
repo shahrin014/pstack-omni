@@ -294,9 +294,9 @@ when a default changes, a rule written before the change still pins the old defa
 
 ## automations
 
-pstack also ships a dormant [benny automation pack](./automations/benny/). benny triages slack issue reports, then reproduces and fixes confirmed bugs with real ui evidence. its files are not registered as slash skills.
+pstack also ships a dormant, provider-neutral [triage and repro pack](./automations/triage-repro/). it triages one normalized report event, then reproduces and fixes confirmed bugs with real ui evidence. its files are not registered as slash skills.
 
-to set it up, point cursor at [`FOR_AGENTS.md`](./automations/benny/FOR_AGENTS.md). setup copies the pack into the target repository at `.cursor/automations/benny/`, enables pstack there for shared skills, and keeps user configuration outside the copied pack. benny runs on cursor automations, so it is cursor-only.
+to set it up, point an agent at [`FOR_AGENTS.md`](./automations/triage-repro/FOR_AGENTS.md) and name the target repository. setup copies the pack into the target repository and keeps configuration, credentials, and feature maps outside the copied pack. a cron job, systemd timer, ci workflow, or another runner starts each stage; no hosted automation service is required. it installs the same way on opencode and claude code.
 
 ## license
 

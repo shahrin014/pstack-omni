@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "report_id": "local-fixture:report-1",
+  "status": "reproduced",
+  "coordinates": {
+    "channel": "test-channel",
+    "thread": "report-1",
+    "message": "message-1"
+  },
+  "evidence": {
+    "baseline": [
+      "/tmp/triage-repro-artifacts/export-closed-before.png",
+      "/tmp/triage-repro-artifacts/export-closed-before.mp4"
+    ],
+    "after": [],
+    "state_checks": [
+      "download list is empty after the dialog closes"
+    ]
+  },
+  "draft_pull_request": null,
+  "reason": "The symptom reproduced twice through the real export dialog.",
+  "created_at": "2026-01-02T04:20:00Z"
+}

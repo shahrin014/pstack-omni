@@ -1,8 +1,8 @@
 # Feature-map example
 
-Map every user-facing feature Benny may reproduce. Read the relevant section before driving the app. Keep this map at the user point of view. Discover internals and current code paths at runtime instead of freezing them here.
+Map every user-facing feature repro may drive. Read the relevant section before driving the app. Keep the map at the user point of view; discover internals and current code paths at runtime instead of freezing them here.
 
-Copy this file outside `.cursor/automations/benny/`, for example to `.cursor/benny/feature-map.md`, and set `control.feature_map_path` to the copy. Pack refreshes must not overwrite it.
+Copy this file outside the pack, for example to `.pstack/triage-repro-feature-map.md`, and set `control.feature_map_path` to the copy. Pack refreshes must not overwrite it.
 
 ## Per-feature template
 
@@ -15,7 +15,7 @@ Copy this file outside `.cursor/automations/benny/`, for example to `.cursor/ben
 - Click path: `<screen> -> <menu, tab, or panel> -> <control>`
 - Keyboard shortcut: `<shortcut or none>`
 
-#### How the control adapter drives it
+#### How the app-control adapter drives it
 
 - `<adapter action>` with `<inputs>` should `<visible result>`.
 - Reset: `<how the adapter returns to a fresh state>`.
@@ -26,7 +26,7 @@ Copy this file outside `.cursor/automations/benny/`, for example to `.cursor/ben
 - `<ARIA relationship>`
 - `<data-component or purpose-named data attribute>`
 
-Never use generated CSS or StyleX classes, dynamic hashes, child indexes, or brittle DOM position.
+Never use generated classes, dynamic hashes, child indexes, or brittle DOM position.
 
 #### States to exercise
 
@@ -58,7 +58,7 @@ Mark states that do not apply.
 
 ## Fictional example
 
-These features belong to a fictional task app. They are examples, not required Benny features.
+These features belong to a fictional task app. They are examples, not required features.
 
 ### Sign in
 
@@ -68,7 +68,7 @@ Lets a user enter the task app.
 
 - Open the app and choose `Sign in`. No shortcut.
 
-#### How the control adapter drives it
+#### How the app-control adapter drives it
 
 - `open_app`, `click Sign in`, `fill credentials`, and `click Continue` should open the item list.
 - Reset by signing out and clearing the disposable session.
@@ -101,7 +101,7 @@ Lets a user browse items and open one.
 
 - Open the `Items` tab, then choose a row.
 
-#### How the control adapter drives it
+#### How the app-control adapter drives it
 
 - `select_tab Items` and `click <fixture item>` should open its detail.
 - Reset by closing the detail and clearing selection.
@@ -134,7 +134,7 @@ Lets a user create or edit an item.
 
 - Choose `Edit` from detail or `New item` from the list.
 
-#### How the control adapter drives it
+#### How the app-control adapter drives it
 
 - `click Edit`, `fill <field>`, and `click Save` should update detail.
 - Reset by restoring the fixture.
@@ -158,39 +158,6 @@ Lets a user create or edit an item.
 #### Gotchas
 
 - Do not inject form state. A read-only detail field is not the editor.
-
-### Settings
-
-Lets a user change personal preferences.
-
-#### How a user gets there
-
-- Open the profile menu, then choose `Settings`.
-
-#### How the control adapter drives it
-
-- `open_menu Profile`, `click Settings`, and `toggle <preference>` should update the control.
-- Reset by restoring the starting preference.
-
-#### Stable selectors
-
-- Button `Profile`, menu item `Settings`, region `Settings`, purpose-named preference attribute
-
-#### States to exercise
-
-- Closed, open, selected, focus-visible, disabled, loading, error
-
-#### Preconditions and setup
-
-- Signed-in test account, known preferences, available preference service
-
-#### Evidence and cross-check
-
-- Show the menu path and final control state. Check the preference value read-only.
-
-#### Gotchas
-
-- Operating-system settings are a different surface.
 
 ## Completeness checklist
 
