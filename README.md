@@ -49,7 +49,7 @@ or, to install the skills *and* the `pslim` subagent in one shot and to track up
 
 two steps:
 
-1. run [`/setup-pstack`](./skills/setup-pstack/SKILL.md), pick a reasoning budget, and choose which models you want. on opencode it skips the rule and makes `pslim` your default agent instead, as the setup page explains.
+1. run [`/setup-pstack`](./skills/setup-pstack/SKILL.md), pick a reasoning budget, and choose which models you want. on opencode it ensures the `pslim` subagent and sets its model instead of writing a rule, as the setup page explains.
 2. use [`/pslim-mode`](./skills/pslim-mode/SKILL.md) whenever you're doing anything that requires rigor.
 
 new here? the [pstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/pslim-help`](./skills/pslim-help/SKILL.md).

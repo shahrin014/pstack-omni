@@ -16,6 +16,16 @@ When a skill writes a project-local skill, use the first project root that exist
 
 For OpenCode's global install, the user skills root is also where pstack itself sits, so `pslim-mode/SKILL.md` is directly under it. In Cursor and Claude Code, the plugin copy holds `skills/pslim-mode/SKILL.md` instead.
 
+## Agent roots
+
+`setup-pstack` ensures the `pslim` delegate subagent at the harness's agent root, creating the file when it is missing.
+
+| Harness | Agent root |
+| --- | --- |
+| Cursor | `.cursor/agents/` (project) or `~/.cursor/agents/` (user) |
+| OpenCode | `~/.config/opencode/agents/` |
+| Claude Code | `.claude/agents/` (project) or `~/.claude/agents/` (user) |
+
 ## Transcripts
 
 The active workspace's transcript is the record that harness keeps for this session. Read only that workspace's records.

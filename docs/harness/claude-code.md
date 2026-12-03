@@ -40,9 +40,10 @@ pstack skills describe operations rather than one tool's names: spawn a subagent
 
 ## setup-pstack
 
-Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, so `setup-pstack` writes its rule there. Follow its steps with these changes:
+Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, and reads subagent files from `~/.claude/agents/` (user) or `.claude/agents/` (project). Follow the skill's steps with these changes:
 
 - Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written.
+- Ensure the pslim agent. Check `~/.claude/agents/pslim.md`. If it is missing, create it from the repo's `agents/pslim.md`, turning `is_background: true` into `background: true` and replacing the Cursor `model:` slug with `model: <family>` and `effort: <level>` from the `feature, refactoring` role, or omitting both when that role is `inherit-parent`. If it exists, leave the body and only update the `model:` and `effort:` lines. The rest of the roles ride in the rule below.
 - Render. Write the config first, then render `~/.claude/rules/pstack-models.md` from it with no frontmatter, the comment lines, the `# budget` line, and one line per role. Map each entry with the rows above: a Claude family becomes `opus`, `sonnet`, `haiku`, or `fable` followed by its level, and a non-Claude model becomes `inherit-parent`. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
 
 ## Paths

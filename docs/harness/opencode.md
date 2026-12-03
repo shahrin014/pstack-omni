@@ -50,7 +50,7 @@ Point its fallback skill search at the installed skills root (`~/.config/opencod
 
 There is no `~/.cursor/rules/` equivalent. OpenCode reads `AGENTS.md` from the project, `~/.config/opencode/AGENTS.md` globally, and any paths listed in the `instructions` array.
 
-`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The OpenCode render does apply: it sets `model:` on the installed `pslim` subagent (`~/.config/opencode/agents/pslim.md`, from the repo's `agents/pslim.md`) from `feature, refactoring`. It does not create its own agent and sets no `default_agent`; `pslim` is a `mode: subagent` delegate, so a session gets the pslim style by asking for `@pslim-mode`. The other roles have no agent, so they stay in the config.
+`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The render is the `pslim` agent: check `~/.config/opencode/agents/pslim.md`. If it is missing, create it from the repo's `agents/pslim.md`, turning `is_background: true` into `mode: subagent` and dropping the Cursor `model:` slug, then set or replace the `model:` line from `feature, refactoring`, or remove the line when that role is `inherit-parent`. If it exists, leave the body and only update the model line. It does not set a `default_agent`: `pslim` is a `mode: subagent` delegate, so a session gets the pslim style by asking for `@pslim-mode`. The other roles have no agent, so they stay in the config.
 
 ## Transcripts
 
