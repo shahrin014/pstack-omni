@@ -1,0 +1,80 @@
+# Copy this file outside the copied pack and fill only non-secret values.
+# Keep tokens, cookies, private keys, and credential-bearing endpoints in the
+# runner environment or a secret manager. Never commit a secret.
+
+schema_version: 1
+
+stages:
+  triage: "skills/triage-report/SKILL.md"
+  reproduce: "skills/reproduce-and-fix/SKILL.md"
+
+source:
+  # Required to read a provider report and reply. A local adapter is enough
+  # for a queued or file-based report.
+  adapter: "source-adapter-name"
+  # Optional, when the source distinguishes a triage identity.
+  triage_identity: ""
+  # Reject a root post; replies require a non-empty thread coordinate.
+  allow_root_posts: false
+
+tracker:
+  # Leave empty to classify and hand off without a tracker.
+  adapter: ""
+  team: ""
+  project: ""
+  intake_status: ""
+  labels:
+    bug: ""
+    performance: ""
+    intake: ""
+    needs_repro: ""
+  source_link_title: "Report"
+
+reporting:
+  # Optional status thread outside the source. Leave empty to keep progress in
+  # the runner output.
+  adapter: ""
+  thread: ""
+
+repository:
+  adapter: "repository-adapter-name"
+  url: "https://github.com/example-org/example-repo"
+  default_branch: "main"
+  draft_only: true
+
+control:
+  skill_name: "app-control-adapter-name"
+  feature_map_path: ".pstack/triage-repro-feature-map.md"
+  environment: "safe-test-environment"
+  artifact_directory: "/tmp/triage-repro-artifacts"
+  artifact_retention_hours: 24
+
+markers:
+  bug: "[triage:bug]"
+  performance: "[triage:performance]"
+  other: "[triage:other]"
+  tracker_attribute: "tracker"
+
+statuses:
+  reproducing: "reproducing"
+  could_not_reproduce: "could not reproduce"
+  blocked: "blocked"
+  reproduced: "reproduced"
+  verifying_existing_fix: "verifying existing fix"
+  attempting_fix: "attempting bounded fix"
+  draft_opened: "draft pull request opened"
+  fix_failed: "fix did not land"
+
+budgets:
+  triage_follow_up_minutes: 10
+  repro_minutes: 60
+  rejection_window_minutes: 10
+  fix_minutes: 90
+
+# Role keys, not provider model ids. The runner resolves them the same way the
+# rest of pstack resolves a role.
+roles:
+  triage: "triage"
+  reproduce: "reproduce"
+  code: "feature, refactoring"
+  media_review: "judgment and prose"
