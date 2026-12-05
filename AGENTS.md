@@ -10,7 +10,7 @@ Three things are deliberately different from upstream:
 
 1. **Names.** `poteto-mode`, `poteto-help`, and `poteto-agent` are `pstack-mode`, `pstack-help`, and `pstack-omni` here, so the fork's commands do not collide with upstream pstack. Do not restore the old names.
 2. **Harness.** Upstream is written for Cursor. Here the skills target any coding agent that reads `SKILL.md` skills, with OpenCode as the primary target and Claude Code as a second adapter. Cursor-only tool names, paths, and features are moving out of the skills into `docs/harness/`; do not add new ones.
-3. **Packaging.** The Cursor plugin manifest (`.cursor-plugin/`) is removed. Skills install standalone with `npx skills add shahrin014/pstack-omni -a <agent>`. `agents/pstack-omni.md` is installed separately, because the skills CLI ships skills only; that install also rewrites its Cursor `model:` and `is_background` fields.
+3. **Packaging.** The Cursor plugin manifest (`.cursor-plugin/`) is removed. OpenCode installs through the [pstack-omni-opencode](https://github.com/shahrin014/pstack-omni-opencode) adapter, the recommended path because it ships the skills and the subagent together. Skills otherwise install standalone with `npx skills add shahrin014/pstack-omni -a <agent>`. `agents/pstack-omni.md` is installed separately, because the skills CLI ships skills only; that install also rewrites its Cursor `model:` and `is_background` fields. Its skill fallback is harness-neutral; do not point it at a single harness's folder.
 
 The author's name, handle, and bio stay as written (`poteto`, `https://x.com/poteto`, "at Cursor"). This is a fork, not a rebrand.
 

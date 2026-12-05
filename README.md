@@ -18,17 +18,19 @@ fork it. improve it. make it yours. PRs are welcome!
 
 ## install
 
-this fork installs standalone with the [skills cli](https://skills.sh/docs/cli) (Node 22.20 or later). `-g` makes the skills available to every project; drop it to install into the current project's skills root instead.
+in opencode, install the [pstack-omni-opencode](https://github.com/shahrin014/pstack-omni-opencode) adapter. it is an opencode git plugin that syncs the `skills/` and `agents/` here, installs the `pstack-omni` subagent opencode needs, and keeps both updated, project-locally or globally:
 
-in opencode (primary):
+```bash
+opencode plugin add github:shahrin014/pstack-omni-opencode#main
+```
+
+opencode loads a skill by id, so ask for `@pstack-mode` where cursor takes `/pstack-mode`. the adapter owns only the files it wrote, so updates and uninstall are safe.
+
+if you would rather use the [skills cli](https://skills.sh/docs/cli) (Node 22.20 or later), it installs the skills on their own. `-g` makes them available to every project; drop it to install into the current project's skills root instead. you then add the subagent yourself, as the [setup page](./docs/guide/01-setup.md#install-the-plugin) shows.
 
 ```bash
 npx skills add shahrin014/pstack-omni -a opencode -g --skill '*' -y
 ```
-
-that installs the skills. opencode loads them by id, so ask for `@pstack-mode` where cursor takes `/pstack-mode`. the [setup page](./docs/guide/01-setup.md#install-the-plugin) adds the `pstack-omni` subagent opencode needs, and covers what does not carry over from cursor.
-
-or, to install the skills *and* the `pstack-omni` subagent in one shot and to track updates, use the [pstack-omni-opencode](https://github.com/shahrin014/pstack-omni-opencode) adapter as an opencode git plugin. it syncs the same `skills/` and `agents/` here directly, project-locally or globally, and updates them from a chosen branch, tag, or commit. installing that adapter does not prevent you from also using the `npx skills add` path above; they write to the same directories and the adapter only owns what it wrote.
 
 in claude code:
 

@@ -4,7 +4,7 @@ pstack skills describe operations rather than one tool's names. OpenCode spells 
 
 ## Install
 
-The [setup guide](../guide/01-setup.md#install-the-plugin) has the commands. In short: `npx skills add shahrin014/pstack-omni -a opencode -g` installs the skills globally, then install `pstack-omni` into `~/.config/opencode/agents/` with `mode: subagent` and its Cursor `model:` line removed, so the subagent inherits the session model.
+The [setup guide](../guide/01-setup.md#install-the-plugin) has the commands. In short: install the `pstack-omni-opencode` adapter, which syncs the skills and registers the `pstack-omni` subagent. If you use the skills CLI instead, `npx skills add shahrin014/pstack-omni -a opencode -g` installs the skills globally, then install `pstack-omni` into `~/.config/opencode/agents/` with `mode: subagent` and its Cursor `model:` line removed, so the subagent inherits the session model.
 
 ## Tools
 
@@ -44,7 +44,7 @@ Slash commands are a separate registry: `.opencode/commands/*.md` are prompt tem
 
 `pstack-omni` is an agent file, not a skill; the setup guide registers it. `mode: subagent` is required. The Cursor fields `is_background` and `model` do not apply: background is the default, and the model comes from the agent's own `model:` line or the session.
 
-Point its fallback skill search at the installed skills root (`~/.config/opencode/skills`) instead of `~/.cursor/plugins`.
+Its fallback skill search covers the project and user skills roots in the [skills lookup](lookups.md#skills-roots) and needs no edit. The adapter installs the file already adapted; a manual install changes only the frontmatter, never the body.
 
 ## Rules and instructions
 
