@@ -9,7 +9,7 @@ pstack skills describe operations rather than one tool's names: spawn a subagent
 | `Task` | `Agent` |
 | `AskQuestion` | `AskUserQuestion`. In `-p` mode it is absent, so ask in plain text. |
 | Open a todolist, or copy steps into the todolist tool | Use `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
-| Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. The `Skill` tool refuses most pstack skills. When you tell the user to type it, write `/pstack:<name>`. |
+| Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. The `Skill` tool refuses most pstack skills. When you tell the user to type it, write `/<name>`. |
 | `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |
 
 ## Subagent fields
@@ -17,8 +17,8 @@ pstack skills describe operations rather than one tool's names: spawn a subagent
 | Cursor | Claude Code |
 | --- | --- |
 | `subagent_type: generalPurpose` | `subagent_type: "general-purpose"` |
-| `pstack-omni`, `comment-sicko` | `pstack:pstack-omni`, `pstack:comment-sicko` |
-| The `model:` line in `pstack-omni`'s file | It holds a Cursor slug. Pass `model` and `effort` on every `Agent` call that spawns `pstack:pstack-omni`, mapped with the Models table, so that slug never reaches the API. |
+| `pstack-omni`, `comment-sicko` | `pstack-omni`, `comment-sicko`. The skills cli installs agents directly under `~/.claude/agents/`, so no plugin prefix applies. |
+| The `model:` line in `pstack-omni`'s file | It holds a Cursor slug. Pass `model` and `effort` on every `Agent` call that spawns `pstack-omni`, mapped with the Models table, so that slug never reaches the API. |
 | `readonly: true` | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
 | `readonly: false` | `general-purpose`. It keeps the session's MCP servers. |
 | `environment: "cloud"` | `isolation: "worktree"`. Name the branch or commit the worker checks out. |
@@ -54,7 +54,7 @@ The [lookups](lookups.md) page holds the skills roots and transcripts. Use its C
 | --- | --- |
 | `~/.cursor/plugins/`, `.cursor-plugin/plugin.json` | `~/.claude/plugins/`, `.claude-plugin/plugin.json` |
 | `.cursor/rules/*.mdc`, always-applied rules | `CLAUDE.md`, or `AGENTS.md` when no `CLAUDE.md` exists. Claude Code never reads `.mdc` files. The model rule is the exception. See Models. |
-| `https://github.com/cursor/plugins/blob/main/pstack/<path>` | `<pstack>/<path>` when that file exists. The plugin ships the skills, `docs/guide/`, and `README.md`. Read the local copy and never fetch it. Give the user the URL when they need a link. |
+| `https://github.com/shahrin014/pstack-omni/blob/main/<path>` | `<pstack>/<path>` when that file exists. The install ships the skills, `docs/guide/`, and `README.md`. Read the local copy and never fetch it. Give the user the URL when they need a link. |
 
 ## Cursor-only features
 

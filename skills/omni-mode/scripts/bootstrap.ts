@@ -11,7 +11,7 @@ const commanderPackagePath = join(
 );
 const installKeyPath = join(
   nodeModulesDirectory,
-  ".pslim-mode-tools-install-key"
+  ".omni-mode-tools-install-key"
 );
 
 function currentInstallKey(): string {

@@ -74,7 +74,7 @@ Every real model written must be in the detected set and at `xhigh` or below. `i
 
 ### 5. Write the config
 
-Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, and one entry per role, using the same role labels pslim-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
+Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, and one entry per role, using the same role labels omni-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
 
 ```json
 {
@@ -109,13 +109,13 @@ Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, and on
 
 Write the artifacts this harness reads from the config. They are generated, so a change made here is lost on the next run; edit the config instead. The [harness doc](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/lookups.md) for this session names the agent root, the rule path, the model spelling, and what this harness skips; follow it.
 
-**Ensure the pstack-omni agent.** The repo ships this delegate as `agents/pstack-omni.md`. Check the harness's agent root for `pstack-omni.md`. If it is missing, create it there from the repo's copy, adapting the Cursor-only frontmatter fields (`is_background`, the Cursor `model:` slug) the way the harness doc spells. If it exists, leave the body alone. Then set or replace the `model:` line on that file from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Say which file you created and which you left. Do not set a `default_agent`: `pstack-omni` is a delegate, so it cannot be the default agent; a session gets the pslim-mode style by asking for `@pslim-mode`.
+**Ensure the pstack-omni agent.** The repo ships this delegate as `agents/pstack-omni.md`. Check the harness's agent root for `pstack-omni.md`. If it is missing, create it there from the repo's copy, adapting the Cursor-only frontmatter fields (`is_background`, the Cursor `model:` slug) the way the harness doc spells. If it exists, leave the body alone. Then set or replace the `model:` line on that file from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Say which file you created and which you left. Do not set a `default_agent`: `pstack-omni` is a delegate, so it cannot be the default agent; a session gets the omni-mode style by asking for `@omni-mode`.
 
 **Render the rule.** A harness that loads a rule file every session renders it from the config: the comment lines, a `# budget` line with the chosen label and the level that label names, and one line per role in that harness's spelling, each list comma-separated, `inherit-parent` as written. Overwrite the whole file. A harness that reads agent models instead writes no rule; say so. The other roles have no agent to hold them, so they stay in the config; name them in the report.
 
 ### 7. Confirm
 
-Tell the user the config was written and which artifacts this harness now reads. Say that the rendered rule or agents apply to new sessions, and that most harnesses reload config on save. Re-running this skill updates both. A session gets the pslim-mode style by asking for `@pslim-mode`.
+Tell the user the config was written and which artifacts this harness now reads. Say that the rendered rule or agents apply to new sessions, and that most harnesses reload config on save. Re-running this skill updates both. A session gets the omni-mode style by asking for `@omni-mode`.
 
 ### 8. Offer a verification skill (optional)
 

@@ -14,7 +14,7 @@ A skill reads and writes skills under a project root or a user root. Never edit 
 
 When a skill writes a project-local skill, use the first project root that exists. Create `.opencode/skills/` or `.claude/skills/` when none does.
 
-For OpenCode's global install, the user skills root is also where pstack itself sits, so `pslim-mode/SKILL.md` is directly under it. In Cursor and Claude Code, the plugin copy holds `skills/pslim-mode/SKILL.md` instead.
+For OpenCode's global install, the user skills root is also where pstack itself sits, so `omni-mode/SKILL.md` is directly under it. In Cursor and Claude Code, the plugin copy holds `skills/omni-mode/SKILL.md` instead.
 
 ## Agent roots
 

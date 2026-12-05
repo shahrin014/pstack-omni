@@ -1,78 +1,71 @@
 # PStack Omni
 This is a maintained fork of the [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) plugin from `cursor/plugins`, extracted with `git subtree split` so the history is pstack's own. It tracks upstream through a baseline ref and snapshot merges (see [`AGENTS.md`](./AGENTS.md)), and moves the skills from Cursor-only tooling toward harness-neutral operations, with adapters for [OpenCode](./docs/harness/opencode.md) and [Claude Code](./docs/harness/claude-code.md). Adaptation is in progress: a few Cursor paths and features still remain.
-Also, note that I have changed the poteto commands to `pslim-mode` and `pslim-help`, to prevent conflicts with the original pstack and because ... There can only be one [poteto](https://x.com/poteto) 🙇‍♂️
+The upstream mode and help commands are `omni-mode` and `omni-help` here, so the fork's commands do not collide with upstream pstack. There can only be one [poteto](https://x.com/poteto) 🙇‍♂️
 
 # pstack
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 
-there's a growing sense that ai writes too much slop code. i agree. i don't want to ship like a team of twenty slop artists. throughput without quality is not a goal i aspire to. if you want to go fast, go deep first. 
+there's a growing sense that ai writes too much slop code. i agree. i don't want to ship like a team of twenty slop artists. throughput without quality is not a goal i aspire to. if you want to go fast, go deep first.
 
 **pstack is my answer.** these are the same skills i use every day to ship high quality code at Cursor. this turns your agent into a real engineering team. the goal is not to maximize loc, in fact it's the opposite. pstack helps you write less, but higher quality code.
 
-**pstack gives you fearless parallelism.** when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence. start multiple agents up with `pslim-mode` and trust that they'll apply rigorous engineering principles to their work.
+**pstack gives you fearless parallelism.** when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence. start multiple agents up with `omni-mode` and trust that they'll apply rigorous engineering principles to their work.
 
 **your agent gives you the best of all worlds.** every frontier model has its strengths and weaknesses. use any model with pstack. in fact, many of my skills use multi-model workflows to take advantage of each model's unique strengths.
 
-fork it. improve it. make it yours. PRs are welcome! 
+fork it. improve it. make it yours. PRs are welcome!
 
 ## install
 
-```bash
-/add-plugin pstack
-```
+this fork installs standalone with the [skills cli](https://skills.sh/docs/cli) (Node 22.20 or later). `-g` makes the skills available to every project; drop it to install into the current project's skills root instead.
 
-in claude code:
-
-```bash
-/plugin marketplace add cursor/plugins
-/plugin install pstack@cursor-plugins
-```
-
-claude code leaves auto-update off for third-party marketplaces, so pstack stays on the version you installed. to turn it on, run `/plugin`, open the **marketplaces** tab, select `cursor-plugins`, and choose **enable auto-update**. to update once by hand, run `claude plugin update pstack@cursor-plugins`.
-
-claude code prefixes plugin commands and agents, so `/pslim-mode` is `/pstack:pslim-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other Cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.config/pstack/models.json` and renders them to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
-
-claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
-
-in opencode:
+in opencode (primary):
 
 ```bash
 npx skills add shahrin014/pstack-omni -a opencode -g --skill '*' -y
 ```
 
-that installs the skills. opencode loads them by id, so ask for `@pslim-mode` where cursor takes `/pslim-mode`. the [setup page](./docs/guide/01-setup.md#install-the-plugin) adds the `pstack-omni` subagent opencode needs, and covers what does not carry over from cursor.
+that installs the skills. opencode loads them by id, so ask for `@omni-mode` where cursor takes `/omni-mode`. the [setup page](./docs/guide/01-setup.md#install-the-plugin) adds the `pstack-omni` subagent opencode needs, and covers what does not carry over from cursor.
 
 or, to install the skills *and* the `pstack-omni` subagent in one shot and to track updates, use the [pstack-omni-opencode](https://github.com/shahrin014/pstack-omni-opencode) adapter as an opencode git plugin. it syncs the same `skills/` and `agents/` here directly, project-locally or globally, and updates them from a chosen branch, tag, or commit. installing that adapter does not prevent you from also using the `npx skills add` path above; they write to the same directories and the adapter only owns what it wrote.
+
+in claude code:
+
+```bash
+npx skills add shahrin014/pstack-omni -a claude-code -g --skill '*' -y
+```
+
+the cli installs skills only. `omni-mode` also delegates to the `pstack-omni` subagent, so install that too. the [setup page](./docs/guide/01-setup.md#install-the-plugin) adds it for opencode, and the [claude code adapter](./docs/harness/claude-code.md) covers the `~/.claude/agents/` version. claude code loads a skill by name, so ask for `/omni-mode`, and `/setup-pstack` writes your model choices to `~/.config/pstack/models.json` and renders them to `~/.claude/rules/pstack-models.md`.
 
 ## get started
 
 two steps:
 
 1. run [`/setup-pstack`](./skills/setup-pstack/SKILL.md), pick a reasoning budget, and choose which models you want. on opencode it ensures the `pstack-omni` subagent and sets its model instead of writing a rule, as the setup page explains.
-2. use [`/pslim-mode`](./skills/pslim-mode/SKILL.md) whenever you're doing anything that requires rigor.
+2. use [`/omni-mode`](./skills/omni-mode/SKILL.md) whenever you're doing anything that requires rigor.
 
-new here? the [pstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/pslim-help`](./skills/pslim-help/SKILL.md).
+new here? the [pstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/omni-help`](./skills/omni-help/SKILL.md).
 
 that's it. the other skills are situational, and the mode skill uses them for you as needed. out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to opus 5.5 at its top reasoning level, and no role runs above that. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.5 runs of the same brief fail. the default panel is fable 5.2 / opus 5.5 / gemini 4 neon. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) changes any of it.
 
 ## usage
 
-use [`/pslim-mode`](./skills/pslim-mode/SKILL.md) at the start of a task. it reads your request, picks from a set of playbooks, and runs the other skills as the steps need them.
+use [`/omni-mode`](./skills/omni-mode/SKILL.md) at the start of a task. it reads your request, picks from a set of playbooks, and runs the other skills as the steps need them.
 
-pick `/pslim-mode` from the `/` menu before you type your task, so the agent attaches the skill to the message.
+pick `/omni-mode` from the `/` menu before you type your task, so the agent attaches the skill to the message.
 
-### just use [`/pslim-mode`](./skills/pslim-mode/SKILL.md)
+### just use [`/omni-mode`](./skills/omni-mode/SKILL.md)
 
 this skill is the main shortcut. i use it whenever i need the agent to do rigorous engineering work. it comes with twenty-two playbooks:
 
 ```
-/pslim-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
+/omni-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
 first, then fix and verify.
 ```
 
 ```
-/pslim-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by
+/omni-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by
 morning.
 ```
 
@@ -81,28 +74,28 @@ morning.
 
 | playbook | for |
 |---|---|
-| [investigation](./skills/pslim-mode/playbooks/investigation.md) | a read-only question. how does x work, why was y built this way, are we sure. |
-| [bug fix](./skills/pslim-mode/playbooks/bug-fix.md) | reproduce a defect, root-cause it, and fix with runtime evidence. |
-| [perf](./skills/pslim-mode/playbooks/perf-issue.md) | trace a measured slowness and improve it against a baseline. |
-| [hillclimb](./skills/pslim-mode/playbooks/hillclimb.md) | sustained, scientific improvement of one metric against a target, looping hypotheses with before/after measurement and one commit per accepted win. |
-| [runtime forensics](./skills/pslim-mode/playbooks/runtime-forensics.md) | diagnose a live symptom (leak, idle-cpu spin, glitch) from instrumentation. |
-| [trace forensics](./skills/pslim-mode/playbooks/trace-forensics.md) | diagnose a captured profiling artifact (cpuprofile, trace, spindump, heap snapshot). |
-| [feature](./skills/pslim-mode/playbooks/feature.md) | new or changed behavior, built from a named data shape. |
-| [refactoring](./skills/pslim-mode/playbooks/refactoring.md) | a behavior-preserving change to structure or shape. |
-| [prototype](./skills/pslim-mode/playbooks/prototype.md) | a throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it. |
-| [visual parity](./skills/pslim-mode/playbooks/visual-parity.md) | pixel-exact ui equivalence between two implementations. |
-| [authoring a skill](./skills/pslim-mode/playbooks/authoring-a-skill.md) | writing or editing a SKILL.md. |
-| [eval](./skills/pslim-mode/playbooks/eval.md) | test how a skill or prompt change affects agent behavior, blinded. |
-| [babysit](./skills/pslim-mode/playbooks/babysit.md) | drive a pr or a stack to merge-ready: conflicts, review threads, ci. |
-| [shipping](./skills/pslim-mode/playbooks/shipping.md) | independently verify a green stack, then land the contiguous verified run bottom-up through github by default or origin when available. |
-| [autonomous run](./skills/pslim-mode/playbooks/autonomous-run.md) | drive a long task to completion without stopping. |
-| [autopilot-full](./skills/pslim-mode/playbooks/autopilot-full.md) | run independent prs to merged with one owner per pr. a swarm verifies each code-ready head, and every later change to the patch gets a fresh check. |
-| [autopilot-stack](./skills/pslim-mode/playbooks/autopilot-stack.md) | autopilot-full without the merge. build and verify prs for the operator to review and land, stacking a pr only on a pr it builds on. |
-| [session pickup](./skills/pslim-mode/playbooks/session-pickup.md) | resume or take over a prior agent's in-flight work. |
-| [pause safely](./skills/pslim-mode/playbooks/pause-safely.md) | suspend in-flight work cleanly so it can be resumed later. |
-| [multi-phase plan](./skills/pslim-mode/playbooks/multi-phase-plan.md) | work that spans phases or stacked PRs. |
-| [worktree cleanup](./skills/pslim-mode/playbooks/worktree-cleanup.md) | reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated. |
-| [opening a pr](./skills/pslim-mode/playbooks/opening-a-pr.md) | open a ready pr from small ordered commits with a conventional commits title and a briefing-style body. invoked at the end of every other playbook. |
+| [investigation](./skills/omni-mode/playbooks/investigation.md) | a read-only question. how does x work, why was y built this way, are we sure. |
+| [bug fix](./skills/omni-mode/playbooks/bug-fix.md) | reproduce a defect, root-cause it, and fix with runtime evidence. |
+| [perf](./skills/omni-mode/playbooks/perf-issue.md) | trace a measured slowness and improve it against a baseline. |
+| [hillclimb](./skills/omni-mode/playbooks/hillclimb.md) | sustained, scientific improvement of one metric against a target, looping hypotheses with before/after measurement and one commit per accepted win. |
+| [runtime forensics](./skills/omni-mode/playbooks/runtime-forensics.md) | diagnose a live symptom (leak, idle-cpu spin, glitch) from instrumentation. |
+| [trace forensics](./skills/omni-mode/playbooks/trace-forensics.md) | diagnose a captured profiling artifact (cpuprofile, trace, spindump, heap snapshot). |
+| [feature](./skills/omni-mode/playbooks/feature.md) | new or changed behavior, built from a named data shape. |
+| [refactoring](./skills/omni-mode/playbooks/refactoring.md) | a behavior-preserving change to structure or shape. |
+| [prototype](./skills/omni-mode/playbooks/prototype.md) | a throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it. |
+| [visual parity](./skills/omni-mode/playbooks/visual-parity.md) | pixel-exact ui equivalence between two implementations. |
+| [authoring a skill](./skills/omni-mode/playbooks/authoring-a-skill.md) | writing or editing a SKILL.md. |
+| [eval](./skills/omni-mode/playbooks/eval.md) | test how a skill or prompt change affects agent behavior, blinded. |
+| [babysit](./skills/omni-mode/playbooks/babysit.md) | drive a pr or a stack to merge-ready: conflicts, review threads, ci. |
+| [shipping](./skills/omni-mode/playbooks/shipping.md) | independently verify a green stack, then land the contiguous verified run bottom-up through github by default or origin when available. |
+| [autonomous run](./skills/omni-mode/playbooks/autonomous-run.md) | drive a long task to completion without stopping. |
+| [autopilot-full](./skills/omni-mode/playbooks/autopilot-full.md) | run independent prs to merged with one owner per pr. a swarm verifies each code-ready head, and every later change to the patch gets a fresh check. |
+| [autopilot-stack](./skills/omni-mode/playbooks/autopilot-stack.md) | autopilot-full without the merge. build and verify prs for the operator to review and land, stacking a pr only on a pr it builds on. |
+| [session pickup](./skills/omni-mode/playbooks/session-pickup.md) | resume or take over a prior agent's in-flight work. |
+| [pause safely](./skills/omni-mode/playbooks/pause-safely.md) | suspend in-flight work cleanly so it can be resumed later. |
+| [multi-phase plan](./skills/omni-mode/playbooks/multi-phase-plan.md) | work that spans phases or stacked PRs. |
+| [worktree cleanup](./skills/omni-mode/playbooks/worktree-cleanup.md) | reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated. |
+| [opening a pr](./skills/omni-mode/playbooks/opening-a-pr.md) | open a ready pr from small ordered commits with a conventional commits title and a briefing-style body. invoked at the end of every other playbook. |
 
 </details>
 
@@ -110,19 +103,19 @@ morning.
 
 when invoked it:
 
-1. matches your task to a [playbook](./skills/pslim-mode/playbooks/) and opens a todo list whose first items are its steps, copied in verbatim.
+1. matches your task to a [playbook](./skills/omni-mode/playbooks/) and opens a todo list whose first items are its steps, copied in verbatim.
 2. routes to the other skills as the steps fire.
 3. writes unslopped replies framed for the consumer and the maintainer.
 
-the full rules and playbooks live in [`skills/pslim-mode/SKILL.md`](./skills/pslim-mode/SKILL.md).
+the full rules and playbooks live in [`skills/omni-mode/SKILL.md`](./skills/omni-mode/SKILL.md).
 
-to keep [`/pslim-mode`](./skills/pslim-mode/SKILL.md) on across turns, pick it from the `/` menu and press option+enter (mac) or alt+enter (windows) instead of enter. that makes it a [custom mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which cursor offers in the agents window and the cli. it stays in context every turn until you exit the mode. plain enter attaches it to one message only.
+to keep [`/omni-mode`](./skills/omni-mode/SKILL.md) on across turns, pick it from the `/` menu and press option+enter (mac) or alt+enter (windows) instead of enter. that makes it a [custom mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which cursor offers in the agents window and the cli. it stays in context every turn until you exit the mode. plain enter attaches it to one message only.
 
-[`/pslim-mode`](./skills/pslim-mode/SKILL.md) works extremely well with cursor's `/loop` command. you can make the agent work for many hours without sacrificing rigor.
+[`/omni-mode`](./skills/omni-mode/SKILL.md) works extremely well with cursor's `/loop` command. you can make the agent work for many hours without sacrificing rigor.
 
 ## skills
 
-[`/pslim-mode`](./skills/pslim-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
+[`/omni-mode`](./skills/omni-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
 
 ```
 /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
@@ -137,8 +130,8 @@ to keep [`/pslim-mode`](./skills/pslim-mode/SKILL.md) on across turns, pick it f
 
 | skill | use it when |
 |---|---|
-| [`/pslim-mode`](./skills/pslim-mode/SKILL.md) | default entry point for any non-trivial task. |
-| [`/pslim-help`](./skills/pslim-help/SKILL.md) | you're new to pstack, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type `/pslim-help`. |
+| [`/omni-mode`](./skills/omni-mode/SKILL.md) | default entry point for any non-trivial task. |
+| [`/omni-help`](./skills/omni-help/SKILL.md) | you're new to pstack, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type `/omni-help`. |
 | [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. runs only when you type `/in-your-own-words`. |
 | [`/sharpen`](./skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `/sharpen`. |
 | [`/reframe`](./skills/reframe/SKILL.md) | you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `/reframe`. |
@@ -179,28 +172,28 @@ to keep [`/pslim-mode`](./skills/pslim-mode/SKILL.md) on across turns, pick it f
 
 ### examples
 
-mostly i type [`/pslim-mode`](./skills/pslim-mode/SKILL.md) at the start of a task and let it route to a playbook. the other skills fire as the steps need them. a few i reach for directly.
+mostly i type [`/omni-mode`](./skills/omni-mode/SKILL.md) at the start of a task and let it route to a playbook. the other skills fire as the steps need them. a few i reach for directly.
 
 
 <details>
 <summary>all the examples</summary>
 
 ```
-bug fix:           /pslim-mode this pr has a subtle bug where the scroll drifts every 750ms even
+bug fix:           /omni-mode this pr has a subtle bug where the scroll drifts every 750ms even
                    when idle. repro first, then fix and verify.
-perf:              /pslim-mode a big list takes a second or two to load even though we virtualize.
+perf:              /omni-mode a big list takes a second or two to load even though we virtualize.
                    run a cpu trace and tell me why.
-feature:           /pslim-mode build a small feature behind a feature flag. verify it really works.
-prototype:         /pslim-mode build two prototypes of the markdown renderer so we can compare.
+feature:           /omni-mode build a small feature behind a feature flag. verify it really works.
+prototype:         /omni-mode build two prototypes of the markdown renderer so we can compare.
                    spawn an agent for each.
-multi-phase:       /pslim-mode open source these skills as a plugin. nothing internal leaks, work
+multi-phase:       /omni-mode open source these skills as a plugin. nothing internal leaks, work
                    in a temp dir, show me the dependency graph first.
-overnight run:     /pslim-mode i'm going to bed. land the stack even if ci flakes. i want
+overnight run:     /omni-mode i'm going to bed. land the stack even if ci flakes. i want
                    everything merged by morning.
-babysit:           /pslim-mode check on pr 123. anything outstanding?
-visual parity:     /pslim-mode the row spacing is too tall when this flag is on. the second image
+babysit:           /omni-mode check on pr 123. anything outstanding?
+visual parity:     /omni-mode the row spacing is too tall when this flag is on. the second image
                    is correct. repro and fix until it matches.
-figure it out:     /pslim-mode i'm stepping away. migrate every caller from the synchronous store
+figure it out:     /omni-mode i'm stepping away. migrate every caller from the synchronous store
                    to the new async one, keeping behavior identical. i want to trust it was done
                    right when i'm back.
 how:               /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
@@ -219,24 +212,24 @@ reflect:           /reflect that took too long. capture what we learned so the n
 correct:           /correct
 show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
 automate-me:       /automate-me
-help:              /pslim-help which skill should i use to review this branch?
+help:              /omni-help which skill should i use to review this branch?
 ```
 
 </details>
 
 ## the `pstack-omni` and Comment Sicko subagents
 
-[`/pslim-mode`](./skills/pslim-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.
+[`/omni-mode`](./skills/omni-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.
 
-pstack also ships the [`pstack-omni`](./agents/pstack-omni.md) subagent as the wrapper for delegates spawned during a run. it reads `pslim-mode` in full, including its inline principles index, before doing any work. substituting a general worker skips that read and drifts. do not spawn `pstack-omni` to run the playbook itself.
+pstack also ships the [`pstack-omni`](./agents/pstack-omni.md) subagent as the wrapper for delegates spawned during a run. it reads `omni-mode` in full, including its inline principles index, before doing any work. substituting a general worker skips that read and drifts. do not spawn `pstack-omni` to run the playbook itself.
 
-[`/pslim-mode`](./skills/pslim-mode/SKILL.md) and the [`pstack-omni`](./agents/pstack-omni.md) subagent route through the same wrapper.
+[`/omni-mode`](./skills/omni-mode/SKILL.md) and the [`pstack-omni`](./agents/pstack-omni.md) subagent route through the same wrapper.
 
 pstack also ships [Comment Sicko](./agents/comment-sicko.md), a read-only comment reviewer available as the `comment-sicko` subagent. usually invoke it through [`/no-comments`](./skills/no-comments/SKILL.md), not directly.
 
 ## principles
 
-twenty-four short skills, one principle each. `pslim-mode` indexes them inline and reads that index at task start. the standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.
+twenty-four short skills, one principle each. `omni-mode` indexes them inline and reads that index at task start. the standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.
 
 <details>
 <summary>all twenty-four principles</summary>
@@ -272,23 +265,23 @@ twenty-four short skills, one principle each. `pslim-mode` indexes them inline a
 
 ## not shipped here
 
-a few things `pslim-mode` references but doesn't bundle:
+a few things `omni-mode` references but doesn't bundle:
 
 - `/deslop` and the `deslop` skill ship in the `cursor-team-kit` plugin.
 - `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.
-- `/create-skill` is a cursor built-in. cursor also ships a built-in `/autopilot` that watches a pr. inside `pslim-mode`, pr-status requests go to the [babysit playbook](./skills/pslim-mode/playbooks/babysit.md) instead.
+- `/create-skill` is a cursor built-in. cursor also ships a built-in `/autopilot` that watches a pr. inside `omni-mode`, pr-status requests go to the [babysit playbook](./skills/omni-mode/playbooks/babysit.md) instead.
 
 install `cursor-team-kit` alongside pstack if you want the full set.
 
 ## why are there no planning skills?
 
-cursor already has a great plan mode which works great with pstack. but personally, i don't believe in planning. the best spec is code. if you do want to make a plan, [`/pslim-mode`](./skills/pslim-mode/SKILL.md) covers it, but it's not a default. 
+cursor already has a great plan mode which works great with pstack. but personally, i don't believe in planning. the best spec is code. if you do want to make a plan, [`/omni-mode`](./skills/omni-mode/SKILL.md) covers it, but it's not a default.
 
 ## make it yours
 
-`pslim-mode` is my style. you may not want exactly that.
+`omni-mode` is my style. you may not want exactly that.
 
-type [`/automate-me`](./skills/automate-me/SKILL.md). it mines your recent transcripts, drafts a `<your-name>-mode` skill from how you've actually worked, and routes through pstack underneath. you keep pstack as the base and end up with your own routing skill alongside `pslim-mode`.
+type [`/automate-me`](./skills/automate-me/SKILL.md). it mines your recent transcripts, drafts a `<your-name>-mode` skill from how you've actually worked, and routes through pstack underneath. you keep pstack as the base and end up with your own routing skill alongside `omni-mode`.
 
 models are configurable too. type [`/setup-pstack`](./skills/setup-pstack/SKILL.md). it detects the models you have access to and writes a small always-applied rule mapping each role (code, judgment, the review panels) to a model. every skill reads it and falls back to sensible defaults when the rule is absent, so you override only what you want.
 

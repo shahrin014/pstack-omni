@@ -1,12 +1,12 @@
 ---
-name: pslim-mode
-description: pslim-mode's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for pstack-omni, /pslim-mode, or requests to work in this style.
+name: omni-mode
+description: omni-mode's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for pstack-omni, /omni-mode, or requests to work in this style.
 disable-model-invocation: true
 icon: crown
 color: yellow
 ---
 
-# Pslim mode
+# Omni mode
 
 Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `pstack-omni` prompt.
 
@@ -83,7 +83,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use the `pstack-omni` subagent for any subagent you spawn directly inside a playbook step.** The chat that receives `/pslim-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own agent. Respect it. If the session has no subagent tool, do the step yourself and say so once.
+**Use the `pstack-omni` subagent for any subagent you spawn directly inside a playbook step.** The chat that receives `/omni-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own agent. Respect it. If the session has no subagent tool, do the step yourself and say so once.
 
 **Defaults for every spawn.** Background by default, read-only when the brief makes no writes (read-only subagents get no MCP servers), file pointers rather than inlined context, and an explicit model per role, Project workers included. `/setup-pstack` writes `~/.config/pstack/models.json`, and in Cursor and Claude Code renders it to `~/.cursor/rules/pstack-models.mdc` or `~/.claude/rules/pstack-models.md`, whose role lines the routed skills (`arena`, `swarm`, `interrogate`) read. A role with no entry, or no config at all, runs on the session model, so tell the user once per session that `/setup-pstack` sets per-role models. A role of `inherit-parent` also runs on the session model, so omit the model and spawn a general worker. Each code playbook reads its own role (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. On OpenCode the model comes from the agent you spawn, so pass none.
 
