@@ -10,14 +10,12 @@ In OpenCode, install the [pstack-omni-opencode](https://github.com/shahrin014/ps
 opencode plugin add github:shahrin014/pstack-omni-opencode#main
 ```
 
-If you would rather not use the adapter, the [skills cli](https://skills.sh/docs/cli) (Node 22.20 or later) installs the skills on their own. `-g` makes them available to every project; drop it to install into the current project's skills root instead. You then add the subagent by hand. The CLI installs skills only, and the file needs OpenCode's `mode: subagent` with the Cursor model slug removed, so both get fixed on the way in:
+If you would rather not use the adapter, the [skills cli](https://skills.sh/docs/cli) (Node 22.20 or later) installs the skills on their own. `-g` makes them available to every project; drop it to install into the current project's skills root instead. You then install the subagent by copying it into place; the file is ready for OpenCode and needs no edits:
 
 ```bash
 npx skills add shahrin014/pstack-omni -a opencode -g --skill '*' -y
 mkdir -p ~/.config/opencode/agents
 curl -fsSL https://raw.githubusercontent.com/shahrin014/pstack-omni/main/agents/pstack-omni.md \
-  | sed -e 's/^is_background: true$/mode: subagent/' \
-        -e '/^model: /d' \
   > ~/.config/opencode/agents/pstack-omni.md
 ```
 

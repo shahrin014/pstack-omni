@@ -1,8 +1,7 @@
 ---
 name: pstack-omni
 description: Delegate subagent for code-writing and helper tasks spawned during a `/pstack-mode` run. Use for delegates, not as the runner for `/pstack-mode` itself. Spawn a fresh `pstack-omni` for each new task, and resume one only in the strict cases that pstack-mode's Subagents section names. Reads the `pstack-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting a general worker agent skips that read and drifts.
-is_background: true
-model: claude-opus-5-5-xhigh-fast
+mode: subagent
 ---
 
 # PStack Omni subagent

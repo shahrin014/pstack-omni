@@ -26,7 +26,7 @@ opencode plugin add github:shahrin014/pstack-omni-opencode#main
 
 opencode loads a skill by id, so ask for `@pstack-mode` where cursor takes `/pstack-mode`. the adapter owns only the files it wrote, so updates and uninstall are safe.
 
-if you would rather use the [skills cli](https://skills.sh/docs/cli) (Node 22.20 or later), it installs the skills on their own. `-g` makes them available to every project; drop it to install into the current project's skills root instead. you then add the subagent yourself, as the [setup page](./docs/guide/01-setup.md#install-the-plugin) shows.
+if you would rather use the [skills cli](https://skills.sh/docs/cli) (Node 22.20 or later), it installs the skills on their own. `-g` makes them available to every project; drop it to install into the current project's skills root instead. you then copy the subagent into place, as the [setup page](./docs/guide/01-setup.md#install-the-plugin) shows.
 
 ```bash
 npx skills add shahrin014/pstack-omni -a opencode -g --skill '*' -y

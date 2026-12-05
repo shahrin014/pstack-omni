@@ -4,7 +4,7 @@ pstack skills describe operations rather than one tool's names. OpenCode spells 
 
 ## Install
 
-The [setup guide](../guide/01-setup.md#install-the-plugin) has the commands. In short: install the `pstack-omni-opencode` adapter, which syncs the skills and registers the `pstack-omni` subagent. If you use the skills CLI instead, `npx skills add shahrin014/pstack-omni -a opencode -g` installs the skills globally, then install `pstack-omni` into `~/.config/opencode/agents/` with `mode: subagent` and its Cursor `model:` line removed, so the subagent inherits the session model.
+The [setup guide](../guide/01-setup.md#install-the-plugin) has the commands. In short: install the `pstack-omni-opencode` adapter, which syncs the skills and registers the `pstack-omni` subagent. If you use the skills CLI instead, `npx skills add shahrin014/pstack-omni -a opencode -g` installs the skills globally, then copy `pstack-omni` into `~/.config/opencode/agents/`; the file already carries `mode: subagent` and no model, so the subagent inherits the session model.
 
 ## Tools
 
@@ -42,7 +42,7 @@ Slash commands are a separate registry: `.opencode/commands/*.md` are prompt tem
 
 ## Subagents
 
-`pstack-omni` is an agent file, not a skill; the setup guide registers it. `mode: subagent` is required. The Cursor fields `is_background` and `model` do not apply: background is the default, and the model comes from the agent's own `model:` line or the session.
+`pstack-omni` is an agent file, not a skill; the setup guide registers it. It already carries `mode: subagent` and no model, so background is the default and the model comes from its own `model:` line or the session.
 
 Its fallback skill search covers the project and user skills roots in the [skills lookup](lookups.md#skills-roots) and needs no edit. The adapter installs the file already adapted; a manual install changes only the frontmatter, never the body.
 
@@ -50,7 +50,7 @@ Its fallback skill search covers the project and user skills roots in the [skill
 
 There is no `~/.cursor/rules/` equivalent. OpenCode reads `AGENTS.md` from the project, `~/.config/opencode/AGENTS.md` globally, and any paths listed in the `instructions` array.
 
-`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The render is the `pstack-omni` agent: check `~/.config/opencode/agents/pstack-omni.md`. If it is missing, create it from the repo's `agents/pstack-omni.md`, turning `is_background: true` into `mode: subagent` and dropping the Cursor `model:` slug, then set or replace the `model:` line from `feature, refactoring`, or remove the line when that role is `inherit-parent`. If it exists, leave the body and only update the model line. It does not set a `default_agent`: `pstack-omni` is a `mode: subagent` delegate, so a session gets the pstack-mode style by asking for `@pstack-mode`. The other roles have no agent, so they stay in the config.
+`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The render is the `pstack-omni` agent: check `~/.config/opencode/agents/pstack-omni.md`. If it is missing, copy the repo's `agents/pstack-omni.md` there as it is. Then set or replace the `model:` line from `feature, refactoring`, or remove the line when that role is `inherit-parent`. If it exists, leave the body and only update the model line. It does not set a `default_agent`: `pstack-omni` is a `mode: subagent` delegate, so a session gets the pstack-mode style by asking for `@pstack-mode`. The other roles have no agent, so they stay in the config.
 
 ## Transcripts
 
