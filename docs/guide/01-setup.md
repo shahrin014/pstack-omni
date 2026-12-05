@@ -12,23 +12,23 @@ In a Cursor chat, run:
 
 Cursor confirms the plugin is installed.
 
-In Claude Code, run `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. Claude Code prefixes plugin commands, so each command in this guide takes a `pstack:` prefix there, such as `/pstack:setup-pstack`, which ensures the `pslim` subagent under `~/.claude/agents/` and renders your model config to `~/.claude/rules/pstack-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
+In Claude Code, run `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. Claude Code prefixes plugin commands, so each command in this guide takes a `pstack:` prefix there, such as `/pstack:setup-pstack`, which ensures the `pstack-omni` subagent under `~/.claude/agents/` and renders your model config to `~/.claude/rules/pstack-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
 
 In OpenCode, install the skills with the [skills cli](https://skills.sh/docs/cli) (Node 22.20 or later). `-g` makes them available to every project; drop it to install into the current project's `.agents/skills/` instead:
 
 ```bash
-npx skills add shahrin014/pstack-slim -a opencode -g --skill '*' -y
+npx skills add shahrin014/pstack-omni -a opencode -g --skill '*' -y
 ```
 
-The CLI installs skills only. `pslim-mode` also delegates to a `pslim` subagent, so install that too. OpenCode needs `mode: subagent`, and the Cursor model slug in the file is not valid there, so both get fixed on the way in:
+The CLI installs skills only. `pslim-mode` also delegates to a `pstack-omni` subagent, so install that too. OpenCode needs `mode: subagent`, and the Cursor model slug in the file is not valid there, so both get fixed on the way in:
 
 ```bash
 mkdir -p ~/.config/opencode/agents
-curl -fsSL https://raw.githubusercontent.com/shahrin014/pstack-slim/main/agents/pslim.md \
+curl -fsSL https://raw.githubusercontent.com/shahrin014/pstack-omni/main/agents/pstack-omni.md \
   | sed -e 's/^is_background: true$/mode: subagent/' \
         -e '/^model: /d' \
         -e 's|~/.cursor/plugins/|~/.config/opencode/skills/|g' \
-  > ~/.config/opencode/agents/pslim.md
+  > ~/.config/opencode/agents/pstack-omni.md
 ```
 
 OpenCode loads a skill by id rather than a slash command, so ask for `@pslim-mode` where Cursor takes `/pslim-mode`. Later, `npx skills update` moves the installed skills to newer commits. The [OpenCode adapter](../harness/opencode.md) covers the other differences.
@@ -49,7 +49,7 @@ You only override what you care about. A role missing from the config runs on th
 
 You might be wondering what happens if you use Auto. Set a role to `inherit-parent` and pstack omits the subagent `model` field, so the subagent inherits your parent chat model. It is not a model slug. For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/swarm` worker unless a race names a model for each arm.
 
-On OpenCode, `/setup-pstack` writes the same config, then has no rule file to render. It ensures the `pslim` subagent you installed above exists, creating it from the repo's `agents/pslim.md` if it is missing, and puts the `feature, refactoring` role on its `model:` line. It sets no `default_agent`, because `pslim` is a `mode: subagent` delegate: ask for `@pslim-mode` to get the pslim style. The other roles have no agent to hold them, so they stay in the config. Leave the `model:` line off, or set it to `inherit-parent`, so the subagent inherits the session model. Steps that need Cursor-only tooling, such as bugbot, automations, cloud agents, and `/loop`, have no OpenCode equivalent.
+On OpenCode, `/setup-pstack` writes the same config, then has no rule file to render. It ensures the `pstack-omni` subagent you installed above exists, creating it from the repo's `agents/pstack-omni.md` if it is missing, and puts the `feature, refactoring` role on its `model:` line. It sets no `default_agent`, because `pstack-omni` is a `mode: subagent` delegate: ask for `@pslim-mode` to get the pslim-mode style. The other roles have no agent to hold them, so they stay in the config. Leave the `model:` line off, or set it to `inherit-parent`, so the subagent inherits the session model. Steps that need Cursor-only tooling, such as bugbot, automations, cloud agents, and `/loop`, have no OpenCode equivalent.
 
 ## Accept the verification offers, or don't
 

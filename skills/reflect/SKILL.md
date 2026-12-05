@@ -14,4 +14,4 @@ Keep a finding only if it will still hold in six months, would change what a fut
 
 Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog, and wait for approval before editing any skill.
 
-Never edit the installed pstack copy. Before approval, show its destination, the project skills root or the user skills root from the [skills lookup](https://github.com/shahrin014/pstack-slim/blob/main/docs/harness/lookups.md#skills-roots). After approval, copy the skill folder there and edit the copy. Never open a PR or push.
+Never edit the installed pstack copy. Before approval, show its destination, the project skills root or the user skills root from the [skills lookup](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/lookups.md#skills-roots). After approval, copy the skill folder there and edit the copy. Never open a PR or push.

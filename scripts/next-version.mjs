@@ -1,4 +1,4 @@
-// Compute the next release version for pstack-slim and write it to
+// Compute the next release version for pstack-omni and write it to
 // plugin.json, or skip when nothing user-facing changed.
 //
 // Bump rules (conventional commits, applied to subjects since the last release tag):

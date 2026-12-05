@@ -17,8 +17,8 @@ pstack skills describe operations rather than one tool's names: spawn a subagent
 | Cursor | Claude Code |
 | --- | --- |
 | `subagent_type: generalPurpose` | `subagent_type: "general-purpose"` |
-| `pslim`, `comment-sicko` | `pstack:pslim`, `pstack:comment-sicko` |
-| The `model:` line in `pslim`'s file | It holds a Cursor slug. Pass `model` and `effort` on every `Agent` call that spawns `pstack:pslim`, mapped with the Models table, so that slug never reaches the API. |
+| `pstack-omni`, `comment-sicko` | `pstack:pstack-omni`, `pstack:comment-sicko` |
+| The `model:` line in `pstack-omni`'s file | It holds a Cursor slug. Pass `model` and `effort` on every `Agent` call that spawns `pstack:pstack-omni`, mapped with the Models table, so that slug never reaches the API. |
 | `readonly: true` | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
 | `readonly: false` | `general-purpose`. It keeps the session's MCP servers. |
 | `environment: "cloud"` | `isolation: "worktree"`. Name the branch or commit the worker checks out. |
@@ -43,7 +43,7 @@ pstack skills describe operations rather than one tool's names: spawn a subagent
 Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, and reads subagent files from `~/.claude/agents/` (user) or `.claude/agents/` (project). Follow the skill's steps with these changes:
 
 - Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written.
-- Ensure the pslim agent. Check `~/.claude/agents/pslim.md`. If it is missing, create it from the repo's `agents/pslim.md`, turning `is_background: true` into `background: true` and replacing the Cursor `model:` slug with `model: <family>` and `effort: <level>` from the `feature, refactoring` role, or omitting both when that role is `inherit-parent`. If it exists, leave the body and only update the `model:` and `effort:` lines. The rest of the roles ride in the rule below.
+- Ensure the pstack-omni agent. Check `~/.claude/agents/pstack-omni.md`. If it is missing, create it from the repo's `agents/pstack-omni.md`, turning `is_background: true` into `background: true` and replacing the Cursor `model:` slug with `model: <family>` and `effort: <level>` from the `feature, refactoring` role, or omitting both when that role is `inherit-parent`. If it exists, leave the body and only update the `model:` and `effort:` lines. The rest of the roles ride in the rule below.
 - Render. Write the config first, then render `~/.claude/rules/pstack-models.md` from it with no frontmatter, the comment lines, the `# budget` line, and one line per role. Map each entry with the rows above: a Claude family becomes `opus`, `sonnet`, `haiku`, or `fable` followed by its level, and a non-Claude model becomes `inherit-parent`. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
 
 ## Paths

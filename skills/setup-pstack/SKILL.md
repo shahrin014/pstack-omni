@@ -5,7 +5,7 @@ description: Configure which models pstack uses per role and at what reasoning b
 
 # Setup pstack
 
-Write `~/.config/pstack/models.json`, the one place pstack's per-role models live. Then ensure the harness's `pslim` agent exists, set its model line, and render the rule the harness reads if it reads one. Every other pstack skill names a role, never a model. The [harness doc](https://github.com/shahrin014/pstack-slim/blob/main/docs/harness/lookups.md) for this session spells the paths and the model spelling.
+Write `~/.config/pstack/models.json`, the one place pstack's per-role models live. Then ensure the harness's `pstack-omni` agent exists, set its model line, and render the rule the harness reads if it reads one. Every other pstack skill names a role, never a model. The [harness doc](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/lookups.md) for this session spells the paths and the model spelling.
 
 ## The config
 
@@ -44,7 +44,7 @@ That block is the `large` defaults. `variant` is `fast` only for a model that ha
 
 ## Where it is read
 
-The config is the only artifact pstack writes. The [harness doc](https://github.com/shahrin014/pstack-slim/blob/main/docs/harness/lookups.md) for this session spells where the rendered artifacts go and how a model is spelled there. Every harness reads the `pslim` subagent; some also load a rule file with one line per role. The `pslim` agent's `model:` line carries the `feature, refactoring` role. The other roles have no agent to hold them, so they stay in the config and setup names them in its report. Runtime skills take the model from the agent they spawn, so they pass none.
+The config is the only artifact pstack writes. The [harness doc](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/lookups.md) for this session spells where the rendered artifacts go and how a model is spelled there. Every harness reads the `pstack-omni` subagent; some also load a rule file with one line per role. The `pstack-omni` agent's `model:` line carries the `feature, refactoring` role. The other roles have no agent to hold them, so they stay in the config and setup names them in its report. Runtime skills take the model from the agent they spawn, so they pass none.
 
 ## Steps
 
@@ -105,17 +105,17 @@ Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, and on
 }
 ```
 
-### 6. Ensure the pslim agent, then render
+### 6. Ensure the pstack-omni agent, then render
 
-Write the artifacts this harness reads from the config. They are generated, so a change made here is lost on the next run; edit the config instead. The [harness doc](https://github.com/shahrin014/pstack-slim/blob/main/docs/harness/lookups.md) for this session names the agent root, the rule path, the model spelling, and what this harness skips; follow it.
+Write the artifacts this harness reads from the config. They are generated, so a change made here is lost on the next run; edit the config instead. The [harness doc](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/lookups.md) for this session names the agent root, the rule path, the model spelling, and what this harness skips; follow it.
 
-**Ensure the pslim agent.** The repo ships this delegate as `agents/pslim.md`. Check the harness's agent root for `pslim.md`. If it is missing, create it there from the repo's copy, adapting the Cursor-only frontmatter fields (`is_background`, the Cursor `model:` slug) the way the harness doc spells. If it exists, leave the body alone. Then set or replace the `model:` line on that file from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Say which file you created and which you left. Do not set a `default_agent`: `pslim` is a delegate, so it cannot be the default agent; a session gets the pslim style by asking for `@pslim-mode`.
+**Ensure the pstack-omni agent.** The repo ships this delegate as `agents/pstack-omni.md`. Check the harness's agent root for `pstack-omni.md`. If it is missing, create it there from the repo's copy, adapting the Cursor-only frontmatter fields (`is_background`, the Cursor `model:` slug) the way the harness doc spells. If it exists, leave the body alone. Then set or replace the `model:` line on that file from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Say which file you created and which you left. Do not set a `default_agent`: `pstack-omni` is a delegate, so it cannot be the default agent; a session gets the pslim-mode style by asking for `@pslim-mode`.
 
 **Render the rule.** A harness that loads a rule file every session renders it from the config: the comment lines, a `# budget` line with the chosen label and the level that label names, and one line per role in that harness's spelling, each list comma-separated, `inherit-parent` as written. Overwrite the whole file. A harness that reads agent models instead writes no rule; say so. The other roles have no agent to hold them, so they stay in the config; name them in the report.
 
 ### 7. Confirm
 
-Tell the user the config was written and which artifacts this harness now reads. Say that the rendered rule or agents apply to new sessions, and that most harnesses reload config on save. Re-running this skill updates both. A session gets the pslim style by asking for `@pslim-mode`.
+Tell the user the config was written and which artifacts this harness now reads. Say that the rendered rule or agents apply to new sessions, and that most harnesses reload config on save. Re-running this skill updates both. A session gets the pslim-mode style by asking for `@pslim-mode`.
 
 ### 8. Offer a verification skill (optional)
 

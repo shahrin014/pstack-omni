@@ -18,7 +18,7 @@ For OpenCode's global install, the user skills root is also where pstack itself 
 
 ## Agent roots
 
-`setup-pstack` ensures the `pslim` delegate subagent at the harness's agent root, creating the file when it is missing.
+`setup-pstack` ensures the `pstack-omni` delegate subagent at the harness's agent root, creating the file when it is missing.
 
 | Harness | Agent root |
 | --- | --- |
