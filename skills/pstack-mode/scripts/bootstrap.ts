@@ -11,7 +11,7 @@ const commanderPackagePath = join(
 );
 const installKeyPath = join(
   nodeModulesDirectory,
-  ".omni-mode-tools-install-key"
+  ".pstack-mode-tools-install-key"
 );
 
 function currentInstallKey(): string {

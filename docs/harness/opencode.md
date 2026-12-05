@@ -15,7 +15,7 @@ The [setup guide](../guide/01-setup.md#install-the-plugin) has the commands. In 
 | An isolated checkout | Create a `git worktree` in the brief. OpenCode has no cloud environment. |
 | Ask with structured choices | The session's question tool when it has one, otherwise plain text with lettered options. |
 | Keep a task list | Keep it in the reply and update it at each phase. There is no todo tool to call. |
-| Run another pstack skill | Load it by id, as `@omni-mode` or through the `skill` tool. Do not invent a slash command. |
+| Run another pstack skill | Load it by id, as `@pstack-mode` or through the `skill` tool. Do not invent a slash command. |
 | `Grep`, `Glob` | The `grep` and `glob` tools. |
 | Web access | `webfetch` and `websearch`. |
 
@@ -36,7 +36,7 @@ The workflow skills read `~/.config/pstack/models.json` for per-role choices. `/
 
 OpenCode discovers skills from the project and user roots in the [skills lookup](lookups.md#skills-roots). `npx skills add … -a opencode -g` writes the user root.
 
-Load a skill yourself by mentioning `@omni-mode`. `disable-model-invocation: true` is honored, so pstack's mode and help skills stay out of the model's advertised list but still load by id.
+Load a skill yourself by mentioning `@pstack-mode`. `disable-model-invocation: true` is honored, so pstack's mode and help skills stay out of the model's advertised list but still load by id.
 
 Slash commands are a separate registry: `.opencode/commands/*.md` are prompt templates, not skills. A command can set `agent`, `model`, and `subagent: true`, which is the closest equivalent to a Cursor custom mode.
 
@@ -50,7 +50,7 @@ Point its fallback skill search at the installed skills root (`~/.config/opencod
 
 There is no `~/.cursor/rules/` equivalent. OpenCode reads `AGENTS.md` from the project, `~/.config/opencode/AGENTS.md` globally, and any paths listed in the `instructions` array.
 
-`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The render is the `pstack-omni` agent: check `~/.config/opencode/agents/pstack-omni.md`. If it is missing, create it from the repo's `agents/pstack-omni.md`, turning `is_background: true` into `mode: subagent` and dropping the Cursor `model:` slug, then set or replace the `model:` line from `feature, refactoring`, or remove the line when that role is `inherit-parent`. If it exists, leave the body and only update the model line. It does not set a `default_agent`: `pstack-omni` is a `mode: subagent` delegate, so a session gets the omni-mode style by asking for `@omni-mode`. The other roles have no agent, so they stay in the config.
+`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The render is the `pstack-omni` agent: check `~/.config/opencode/agents/pstack-omni.md`. If it is missing, create it from the repo's `agents/pstack-omni.md`, turning `is_background: true` into `mode: subagent` and dropping the Cursor `model:` slug, then set or replace the `model:` line from `feature, refactoring`, or remove the line when that role is `inherit-parent`. If it exists, leave the body and only update the model line. It does not set a `default_agent`: `pstack-omni` is a `mode: subagent` delegate, so a session gets the pstack-mode style by asking for `@pstack-mode`. The other roles have no agent, so they stay in the config.
 
 ## Transcripts
 
@@ -65,9 +65,9 @@ When a step needs one, write one line, `Skipped in OpenCode: <step>. <reason>.`,
 | Bugbot | Any review bot on the PR. Triage its comments with the forge command the step gives. |
 | Cursor Automations | GitHub Actions or cron calling `opencode run`. |
 | Projects and cloud agents | A local `git worktree`. |
-| Custom Modes | A primary agent, or repeat `@omni-mode` on each message. |
+| Custom Modes | A primary agent, or repeat `@pstack-mode` on each message. |
 | `/loop` | A cron or systemd timer that runs `opencode run`, or a loop inside the session. |
 | Plan Mode | The built-in `plan` agent. |
-| `/create-skill` | The [authoring playbook](../../skills/omni-mode/playbooks/authoring-a-skill.md). |
+| `/create-skill` | The [authoring playbook](../../skills/pstack-mode/playbooks/authoring-a-skill.md). |
 | `cursor-team-kit` skills (`/deslop`, `control-*`) | Use pstack's `unslop` and `no-comments`, and drive the app with a verification skill. |
 | `make-bot-ui`, `automate-me`, `recall`, `reflect` | Cursor extras. Skip installing them; if present, skip each with the line. They read Cursor transcripts, write under `.cursor/skills/`, or need Cursor Automations. |

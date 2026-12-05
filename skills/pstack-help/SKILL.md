@@ -1,14 +1,14 @@
 ---
-name: omni-help
-description: Guides users through pstack setup, /omni-mode, and picking the skill, playbook, or principle for a task. Type /omni-help with a question.
+name: pstack-help
+description: Guides users through pstack setup, /pstack-mode, and picking the skill, playbook, or principle for a task. Type /pstack-help with a question.
 disable-model-invocation: true
 ---
 
-# Omni help
+# Pstack help
 
 Answer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.
 
-A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`omni-mode`](../omni-mode/SKILL.md), do the work under it, and mention once that a Custom Mode, or a primary agent in other harnesses, keeps it on.
+A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`pstack-mode`](../pstack-mode/SKILL.md), do the work under it, and mention once that a Custom Mode, or a primary agent in other harnesses, keeps it on.
 
 This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/shahrin014/pstack-omni/blob/main/` followed by its path.
 
@@ -17,14 +17,14 @@ This file maps questions to the skills and guide pages that hold the answers. Th
 Infer the need from the message and the conversation. A named situation, such as "which skill reviews a PR?", goes straight to its section. If the need is still unclear, ask one multiple-choice question with these options, then answer only the section they pick:
 
 - Get set up
-- Start a task with `/omni-mode`
+- Start a task with `/pstack-mode`
 - Pick a skill for a situation
 - Fix a run that went wrong
 - Make pstack my own
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No `~/.config/pstack/models.json`, or the rule or agents it renders, means `/setup-pstack` hasn't run for this user, so every role runs on the session model. In OpenCode, `pstack-omni` is a `mode: subagent` delegate, never the default agent, so a session gets the omni-mode style only by asking for `@omni-mode`.
+- No `~/.config/pstack/models.json`, or the rule or agents it renders, means `/setup-pstack` hasn't run for this user, so every role runs on the session model. In OpenCode, `pstack-omni` is a `mode: subagent` delegate, never the default agent, so a session gets the pstack-mode style only by asking for `@pstack-mode`.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
@@ -37,35 +37,35 @@ When the model config is missing and it matters, ask whether the user wants to p
 
 1. Install with `npx skills add shahrin014/pstack-omni -a <agent>`, as the [README](https://github.com/shahrin014/pstack-omni/blob/main/README.md) shows.
 2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and ensures the `pstack-omni` agent exists with the right model, writing a rule where the harness reads one. The result applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
-3. Start a real task with `/omni-mode`, a goal, and a check that can pass or fail.
+3. Start a real task with `/pstack-mode`, a goal, and a check that can pass or fail.
 
 Installing changes nothing until the user invokes a skill. Only `/setup-pstack` loads from the user's words. The [README](https://github.com/shahrin014/pstack-omni/blob/main/README.md) and [guide page 1](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
-If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget or cheaper models. A role set to `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/omni-mode` for work that needs rigor.
+If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget or cheaper models. A role set to `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/pstack-mode` for work that needs rigor.
 
-this fork installs in OpenCode and Claude Code with the skills cli, as the [setup page](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/01-setup.md#install-the-plugin) shows. Claude Code loads a skill by name, such as `/omni-mode`. The [Claude Code adapter](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
+this fork installs in OpenCode and Claude Code with the skills cli, as the [setup page](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/01-setup.md#install-the-plugin) shows. Claude Code loads a skill by name, such as `/pstack-mode`. The [Claude Code adapter](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
 
-Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/omni-mode`, `/how`, and `/teach`, spawn subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there. Elsewhere, a primary agent stands in for a Custom Mode, and a cron or systemd timer, or a loop inside the session, stands in for `/loop`.
+Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/pstack-mode`, `/how`, and `/teach`, spawn subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there. Elsewhere, a primary agent stands in for a Custom Mode, and a cron or systemd timer, or a loop inside the session, stands in for `/loop`.
 
-## Start a task with `/omni-mode`
+## Start a task with `/pstack-mode`
 
-`/omni-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/02-omni-mode.md) has examples.
+`/pstack-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/02-pstack-mode.md) has examples.
 
-Whether `/omni-mode` stays on depends on how the user starts it:
+Whether `/pstack-mode` stays on depends on how the user starts it:
 
-- Enter on `/omni-mode` attaches the skill to one message. It fades as the chat moves on.
+- Enter on `/pstack-mode` attaches the skill to one message. It fades as the chat moves on.
 - Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode; in other harnesses, use a primary agent. It stays in context every turn until the user exits the mode, and it stays out of casual turns.
-- Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/omni-mode` or a primary agent.
+- Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/pstack-mode` or a primary agent.
 
-Link [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, "new task" makes the mode match a fresh playbook. `/omni-mode` already uses `pstack-omni` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it as a `pstack-omni`.
+Link [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, "new task" makes the mode match a fresh playbook. `/pstack-mode` already uses `pstack-omni` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it as a `pstack-omni`.
 
 ## Pick a skill
 
-The default answer is `/omni-mode`, which runs most of the others when its steps need them. Name a skill directly when the user wants more or less of something than the playbook gives. Read the skill before you recommend it, and give one example prompt.
+The default answer is `/pstack-mode`, which runs most of the others when its steps need them. Name a skill directly when the user wants more or less of something than the playbook gives. Read the skill before you recommend it, and give one example prompt.
 
 | The user wants to | Skill |
 |---|---|
-| Do any non-trivial task with rigor | [`/omni-mode`](../omni-mode/SKILL.md) |
+| Do any non-trivial task with rigor | [`/pstack-mode`](../pstack-mode/SKILL.md) |
 | Check that the agent understood their goal and the problem before it starts | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`/sharpen`](../sharpen/SKILL.md) |
 | Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`/reframe`](../reframe/SKILL.md) |
@@ -99,7 +99,7 @@ The default answer is `/omni-mode`, which runs most of the others when its steps
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
 | Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
-| Find their way around pstack | `/omni-help` |
+| Find their way around pstack | `/pstack-help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below. `/recall`, `/automate-me`, `/reflect`, and `/make-bot-ui` are Cursor extras, because they read Cursor transcripts, write under `.cursor/skills/`, or need Cursor Automations. Elsewhere, skip them and say why.
 
@@ -119,7 +119,7 @@ Not in pstack:
 
 ## Playbooks and principles
 
-Playbooks are step lists inside `/omni-mode`, not skills, so they have no slash command. Inside `/omni-mode`, describing the task picks one, and these phrases name one directly:
+Playbooks are step lists inside `/pstack-mode`, not skills, so they have no slash command. Inside `/pstack-mode`, describing the task picks one, and these phrases name one directly:
 
 - "babysit this pr" or "check on pr 123" runs Babysit. It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.
 - "land the stack" runs Shipping.
@@ -128,21 +128,21 @@ Playbooks are step lists inside `/omni-mode`, not skills, so they have no slash 
 - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
 - "run the eval playbook" runs Eval.
 
-Without `/omni-mode`, a phrase such as "babysit this pr" can start the harness's own skill for the same job instead. The Playbooks section of [`omni-mode`](../omni-mode/SKILL.md) lists every playbook. [Guide page 6](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
+Without `/pstack-mode`, a phrase such as "babysit this pr" can start the harness's own skill for the same job instead. The Playbooks section of [`pstack-mode`](../pstack-mode/SKILL.md) lists every playbook. [Guide page 6](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
 
-pstack has no planning skill. Cursor's Plan Mode, or the harness's built-in plan agent, works alongside it. For work that spans phases or stacked PRs, asking `/omni-mode` for a plan runs the [Multi-phase plan playbook](../omni-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
+pstack has no planning skill. Cursor's Plan Mode, or the harness's built-in plan agent, works alongside it. For work that spans phases or stacked PRs, asking `/pstack-mode` for a plan runs the [Multi-phase plan playbook](../pstack-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
 
-Principles are one-rule skills that `/omni-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." Typing `/principle-<name>` still loads one on demand. [Guide page 8](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/08-principles.md) lists them.
+Principles are one-rule skills that `/pstack-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." Typing `/principle-<name>` still loads one on demand. [Guide page 8](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/08-principles.md) lists them.
 
 ## Fix a run that went wrong
 
 | Symptom | Fix |
 |---|---|
-| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode or a primary agent, or start each task with `/omni-mode`. |
+| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode or a primary agent, or start each task with `/pstack-mode`. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
 | A new model choice had no effect | The rule from `/setup-pstack` applies to new chats. Start one. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
-| A skill didn't load on its own | Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/omni-mode` runs them, and it doesn't run every skill. |
+| A skill didn't load on its own | Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/pstack-mode` runs them, and it doesn't run every skill. |
 | Parallel agents overwrote each other | Give each agent its own worktree, or run them as cloud agents where available, which each get their own machine. |
 | An overnight run moved but finished nothing | `/loop` needs a check that can pass or fail, not a duration; where `/loop` is absent, give the same check to a cron or systemd timer or an in-session loop. See [guide page 7](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/07-overnight.md). |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |
@@ -151,9 +151,9 @@ For a run that drifts, [`references/prompting.md`](references/prompting.md) has 
 
 ## Make pstack my own
 
-- [`/automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/omni-mode`.
+- [`/automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/pstack-mode`.
 - [`/reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.
-- `/omni-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.
+- `/pstack-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.
 - Fix a misbehaving skill in its own PR, not inside the feature work where it went wrong.
 
 [Guide page 9](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/09-make-it-yours.md) covers each of these.

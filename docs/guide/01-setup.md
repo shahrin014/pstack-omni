@@ -18,9 +18,9 @@ In Claude Code:
 npx skills add shahrin014/pstack-omni -a claude-code -g --skill '*' -y
 ```
 
-The [Claude Code adapter](../harness/claude-code.md) covers installing the `pstack-omni` subagent under `~/.claude/agents/` and the other differences. Claude Code loads a skill by name, so ask for `/omni-mode`; `/setup-pstack` writes `~/.config/pstack/models.json` and renders it to `~/.claude/rules/pstack-models.md`.
+The [Claude Code adapter](../harness/claude-code.md) covers installing the `pstack-omni` subagent under `~/.claude/agents/` and the other differences. Claude Code loads a skill by name, so ask for `/pstack-mode`; `/setup-pstack` writes `~/.config/pstack/models.json` and renders it to `~/.claude/rules/pstack-models.md`.
 
-The CLI installs skills only. `omni-mode` also delegates to a `pstack-omni` subagent, so install that too. OpenCode needs `mode: subagent`, and the Cursor model slug in the file is not valid there, so both get fixed on the way in:
+The CLI installs skills only. `pstack-mode` also delegates to a `pstack-omni` subagent, so install that too. OpenCode needs `mode: subagent`, and the Cursor model slug in the file is not valid there, so both get fixed on the way in:
 
 ```bash
 mkdir -p ~/.config/opencode/agents
@@ -31,7 +31,7 @@ curl -fsSL https://raw.githubusercontent.com/shahrin014/pstack-omni/main/agents/
   > ~/.config/opencode/agents/pstack-omni.md
 ```
 
-OpenCode loads a skill by id rather than a slash command, so ask for `@omni-mode` where Cursor takes `/omni-mode`. Later, `npx skills update` moves the installed skills to newer commits. The [OpenCode adapter](../harness/opencode.md) covers the other differences.
+OpenCode loads a skill by id rather than a slash command, so ask for `@pstack-mode` where Cursor takes `/pstack-mode`. Later, `npx skills update` moves the installed skills to newer commits. The [OpenCode adapter](../harness/opencode.md) covers the other differences.
 
 ## Pick your models
 
@@ -49,7 +49,7 @@ You only override what you care about. A role missing from the config runs on th
 
 You might be wondering what happens if you use Auto. Set a role to `inherit-parent` and pstack omits the subagent `model` field, so the subagent inherits your parent chat model. It is not a model slug. For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/swarm` worker unless a race names a model for each arm.
 
-On OpenCode, `/setup-pstack` writes the same config, then has no rule file to render. It ensures the `pstack-omni` subagent you installed above exists, creating it from the repo's `agents/pstack-omni.md` if it is missing, and puts the `feature, refactoring` role on its `model:` line. It sets no `default_agent`, because `pstack-omni` is a `mode: subagent` delegate: ask for `@omni-mode` to get the omni-mode style. The other roles have no agent to hold them, so they stay in the config. Leave the `model:` line off, or set it to `inherit-parent`, so the subagent inherits the session model. Steps that need Cursor-only tooling, such as bugbot, automations, cloud agents, and `/loop`, have no OpenCode equivalent.
+On OpenCode, `/setup-pstack` writes the same config, then has no rule file to render. It ensures the `pstack-omni` subagent you installed above exists, creating it from the repo's `agents/pstack-omni.md` if it is missing, and puts the `feature, refactoring` role on its `model:` line. It sets no `default_agent`, because `pstack-omni` is a `mode: subagent` delegate: ask for `@pstack-mode` to get the pstack-mode style. The other roles have no agent to hold them, so they stay in the config. Leave the `model:` line off, or set it to `inherit-parent`, so the subagent inherits the session model. Steps that need Cursor-only tooling, such as bugbot, automations, cloud agents, and `/loop`, have no OpenCode equivalent.
 
 ## Accept the verification offers, or don't
 
@@ -70,18 +70,18 @@ pstack spends extra tokens on subagents and review panels. That's the price of t
 - Rerun `/setup-pstack` and pick a smaller reasoning budget or cheaper models. A strong model in the main chat with cheaper, faster models in the code roles is a good split.
 - Set a role to `inherit-parent` so it runs on the chat's own model.
 - Shorten a panel list. Each entry runs one subagent.
-- Save `/omni-mode` for work that needs rigor. A small, obvious edit doesn't.
+- Save `/pstack-mode` for work that needs rigor. A small, obvious edit doesn't.
 
 ## Run your first task
 
 Pick something real but small, and describe it the way you'd describe it to a colleague:
 
 ```text
-/omni-mode add a --json flag to this command. text output stays byte-identical. verify both.
+/pstack-mode add a --json flag to this command. text output stays byte-identical. verify both.
 ```
 
 Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
 
-From here you can type normal follow-ups. To keep `/omni-mode` on for the whole chat, pick it from the `/` menu with Option+Enter (Mac) or Alt+Enter (Windows) instead of Enter. That makes it a [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which stays in context on every turn until you exit it. Custom Modes are available in the Agents Window and the CLI. Plain Enter attaches the skill to one message, and it fades as the chat moves on.
+From here you can type normal follow-ups. To keep `/pstack-mode` on for the whole chat, pick it from the `/` menu with Option+Enter (Mac) or Alt+Enter (Windows) instead of Enter. That makes it a [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which stays in context on every turn until you exit it. Custom Modes are available in the Agents Window and the CLI. Plain Enter attaches the skill to one message, and it fades as the chat moves on.
 
-Next: [Route work through `/omni-mode`](./02-omni-mode.md).
+Next: [Route work through `/pstack-mode`](./02-pstack-mode.md).
