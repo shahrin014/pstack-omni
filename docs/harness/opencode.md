@@ -4,6 +4,8 @@
 
 pstack skills describe operations rather than one tool's names. OpenCode spells those differently. Read this file once per session, then map each operation in a skill with the tables below. This map ships inside the `pstack-mode` skill, so it is pinned to the skill version that links to it; read it offline. `<pstack>` means the folder that holds `skills/` and `docs/`. If an operation has no row, drop it and say so. Never pass a field or value the schema rejects.
 
+Checked against OpenCode v2.3.2. Read `opencode --version` first. When a row here disagrees with another harness map, this file follows the 2.3.2 schema.
+
 ## Install
 
 The [setup guide](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/01-setup.md#install-the-plugin) has the commands. In short: install the `pstack-omni-opencode` adapter, which syncs the skills and registers the `pstack-omni` subagent. If you use the skills CLI instead, `npx skills add shahrin014/pstack-omni -a opencode -g` installs the skills globally, then copy `pstack-omni` into `~/.config/opencode/agents/`; the file already carries `mode: subagent` and no model, so the subagent inherits the session model.
@@ -12,11 +14,11 @@ The [setup guide](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide
 
 | Operation in a skill | OpenCode |
 | --- | --- |
-| Spawn a subagent | The `subagent` tool, naming an agent id such as `pstack-omni`. Subagents are child sessions and always run in the background. |
-| A read-only subagent | Deny `edit` and `shell` in that agent's `permissions`, or set them to `ask`. |
+| Spawn a subagent | The `subagent` tool, naming an agent id such as `pstack-omni`. It creates a child session, runs it in the background, and returns a `sessionID`. There is no `background` field; every spawn runs in the background. Pass the returned `sessionID` to continue that child. |
+| A read-only subagent | Deny `edit`, `write`, `patch`, and `shell` in that agent's `permissions`, or set them to `ask`. |
 | An isolated checkout | Create a `git worktree` in the brief. OpenCode has no cloud environment. |
-| Ask with structured choices | The session's question tool when it has one, otherwise plain text with lettered options. |
-| Keep a task list | Keep it in the reply and update it at each phase. There is no todo tool to call. |
+| Ask with structured choices | The `question` tool when the session can show it, otherwise plain text with lettered options. |
+| Keep a task list | The `todowrite` tool when the scope's `opencode.json(c)` sets `experimental.todo` to true. It replaces the whole list on each call, with `content` and `status` (`pending`, `in_progress`, `completed`, `cancelled`). Otherwise keep the list in the reply and update it at each phase. `todoread` does not exist; read the last `todowrite` call to recover the list. |
 | Run another pstack skill | Load it by id, as `@pstack-mode` or through the `skill` tool. Do not invent a slash command. |
 | `Grep`, `Glob` | The `grep` and `glob` tools. |
 | Web access | `webfetch` and `websearch`. |
@@ -25,26 +27,26 @@ The [setup guide](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide
 
 | In a skill | In OpenCode |
 | --- | --- |
-| A role line (`feature, refactoring`, `swarm workers`, and so on) | The `model:` line on the agent that runs that role. |
+| A role line (`feature, refactoring`, `swarm workers`, and so on) | Pass `model: <provider>/<model>` on the `subagent` call, or set it on the agent's `model:` line. The call wins, and the line is the default when the call passes none. |
 | A model name (Opus 5.5, Fable 5.2, Gemini 4 Neon) | The provider's id for it, `provider/model`, with `#variant` where it exposes reasoning levels, such as `anthropic/claude-opus-5-5#xhigh`. |
 | A Cursor slug (`claude-opus-5-5-xhigh-fast`) | Never pass it to OpenCode. Translate it to the provider id and variant, or omit the model. |
-| `inherit-parent` | Omit `model`, so the agent inherits the session model. |
-| One model per panel seat | One agent per model. The spawn names an agent, not a model, so a three-model panel needs three agents. |
+| `inherit-parent` | Pass no `model` on the spawn and leave the agent's `model:` line off, so the child inherits the session model. |
+| One model per panel seat | Pass a different `model` on each spawn. One agent can run every seat. |
 | "The harness's top reasoning level" | The highest variant your provider exposes for that model. |
 
-The workflow skills read `~/.config/pstack/models.json` for per-role choices. `/setup-pstack` writes it, then puts the roles that have an agent on that agent's `model:` line. The rest stay in the config, and the skill names them in its report. A role with no entry runs on the session model.
+The workflow skills read `~/.config/pstack/models.json` for per-role choices. `/setup-pstack` writes it and puts the `feature, refactoring` role on the `pstack-omni` agent's `model:` line. A spawn's `model` wins over that line, and an agent with no line inherits the session model. The other roles stay in the config, and setup names them in its report.
 
 ## Skills and discovery
 
 OpenCode discovers skills from the project and user roots in the [skills lookup](lookups.md#skills-roots). `npx skills add … -a opencode -g` writes the user root.
 
-Load a skill yourself by mentioning `@pstack-mode`. `disable-model-invocation: true` is honored, so pstack's mode and help skills stay out of the model's advertised list but still load by id.
+Load a skill yourself by mentioning `@pstack-mode`. `disable-model-invocation: true` is honored and sets `autoinvoke: false`, so pstack's mode and help skills stay out of the model's advertised list but still load by id. The `opencode/autoinvoke` metadata key overrides it.
 
 Slash commands are a separate registry: `.opencode/commands/*.md` are prompt templates, not skills. A command can set `agent`, `model`, and `subagent: true`, which is the closest equivalent to a Cursor custom mode.
 
 ## Subagents
 
-`pstack-omni` is an agent file, not a skill; the setup guide registers it. It already carries `mode: subagent` and no model, so background is the default and the model comes from its own `model:` line or the session.
+`pstack-omni` is an agent file, not a skill; the setup guide registers it. It carries `mode: subagent` and, after `/setup-pstack`, the `feature, refactoring` model on its `model:` line. The `subagent` tool has no `background` field; every child runs in the background and returns a `sessionID`. A call's `model` wins over the agent's line, and an agent with no line inherits the session model.
 
 Its fallback skill search covers the project and user skills roots in the [skills lookup](lookups.md#skills-roots) and needs no edit. The adapter installs the file already adapted; a manual install changes only the frontmatter, never the body.
 
