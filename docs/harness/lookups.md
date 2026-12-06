@@ -1,3 +1,5 @@
+<!-- Generated from skills/pstack-mode/references/lookups.md. Do not edit. Run `node scripts/sync-harness-docs.mjs`. -->
+
 # Harness lookups
 
 Skills name these two path families instead of hardcoding a harness path. Use the row for the harness in this session. The adapters link here rather than repeating the values.

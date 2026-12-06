@@ -11,7 +11,8 @@
 #   origin/HEAD is the remote's default branch, not necessarily the branch PRs
 #   merge into; pass -b when they differ.
 #   -t points at a file-based transcript folder from the harness lookup in
-#   docs/harness/lookups.md. It defaults to $PSTACK_TRANSCRIPTS_DIR. Without it
+#   references/lookups.md, beside this skill's SKILL.md. It defaults to
+#   $PSTACK_TRANSCRIPTS_DIR. Without it
 #   the LAST_CHAT column stays "-".
 set -u
 
@@ -74,7 +75,7 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Transcripts: a file-based folder from docs/harness/lookups.md, passed with
+# Transcripts: a file-based folder from references/lookups.md, passed with
 # --transcripts or PSTACK_TRANSCRIPTS_DIR. Harnesses with no file tree leave
 # the LAST_CHAT column "-".
 now=$(date +%s)

@@ -1,6 +1,8 @@
+<!-- Generated from skills/pstack-mode/references/claude-code.md. Do not edit. Run `node scripts/sync-harness-docs.mjs`. -->
+
 # pstack in Claude Code
 
-pstack skills describe operations rather than one tool's names: spawn a subagent, ask with structured choices, keep a task list. Claude Code spells those differently, and older copies of a skill may still use the Cursor names on the left. Read this file once per session, then map each operation in a skill with the tables below. `<pstack>` means the folder that holds `skills/` and `docs/`. If an operation or field has no row, drop it and say so. Never pass a field or value the tool schema rejects.
+pstack skills describe operations rather than one tool's names: spawn a subagent, ask with structured choices, keep a task list. Claude Code spells those differently, and older copies of a skill may still use the Cursor names on the left. Read this file once per session, then map each operation in a skill with the tables below. This map ships inside the `pstack-mode` skill, so it is pinned to the skill version that links to it; read it offline. `<pstack>` means the folder that holds `skills/` and `docs/`. If an operation or field has no row, drop it and say so. Never pass a field or value the tool schema rejects.
 
 ## Tools
 

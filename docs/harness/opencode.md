@@ -1,10 +1,12 @@
+<!-- Generated from skills/pstack-mode/references/opencode.md. Do not edit. Run `node scripts/sync-harness-docs.mjs`. -->
+
 # pstack in OpenCode
 
-pstack skills describe operations rather than one tool's names. OpenCode spells those differently. Read this file once per session, then map each operation in a skill with the tables below. `<pstack>` means the folder that holds `skills/` and `docs/`. If an operation has no row, drop it and say so. Never pass a field or value the schema rejects.
+pstack skills describe operations rather than one tool's names. OpenCode spells those differently. Read this file once per session, then map each operation in a skill with the tables below. This map ships inside the `pstack-mode` skill, so it is pinned to the skill version that links to it; read it offline. `<pstack>` means the folder that holds `skills/` and `docs/`. If an operation has no row, drop it and say so. Never pass a field or value the schema rejects.
 
 ## Install
 
-The [setup guide](../guide/01-setup.md#install-the-plugin) has the commands. In short: install the `pstack-omni-opencode` adapter, which syncs the skills and registers the `pstack-omni` subagent. If you use the skills CLI instead, `npx skills add shahrin014/pstack-omni -a opencode -g` installs the skills globally, then copy `pstack-omni` into `~/.config/opencode/agents/`; the file already carries `mode: subagent` and no model, so the subagent inherits the session model.
+The [setup guide](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/01-setup.md#install-the-plugin) has the commands. In short: install the `pstack-omni-opencode` adapter, which syncs the skills and registers the `pstack-omni` subagent. If you use the skills CLI instead, `npx skills add shahrin014/pstack-omni -a opencode -g` installs the skills globally, then copy `pstack-omni` into `~/.config/opencode/agents/`; the file already carries `mode: subagent` and no model, so the subagent inherits the session model.
 
 ## Tools
 

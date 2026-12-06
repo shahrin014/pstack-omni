@@ -9,7 +9,7 @@ Read this before changing anything. It explains what this repository is and what
 Three things are deliberately different from upstream:
 
 1. **Names.** `poteto-mode`, `poteto-help`, and `poteto-agent` are `pstack-mode`, `pstack-help`, and `pstack-omni` here, so the fork's commands do not collide with upstream pstack. Do not restore the old names.
-2. **Harness.** Upstream is written for Cursor. Here the skills target any coding agent that reads `SKILL.md` skills, with OpenCode as the primary target and Claude Code as a second adapter. Cursor-only tool names, paths, and features are moving out of the skills into `docs/harness/`; do not add new ones.
+2. **Harness.** Upstream is written for Cursor. Here the skills target any coding agent that reads `SKILL.md` skills, with OpenCode as the primary target and Claude Code as a second adapter. Cursor-only tool names, paths, and features are moving out of the skills into the harness maps at `skills/pstack-mode/references/`; do not add new ones.
 3. **Packaging.** The Cursor plugin manifest (`.cursor-plugin/`) is removed. OpenCode installs through the [pstack-omni-opencode](https://github.com/shahrin014/pstack-omni-opencode) adapter, the recommended path because it ships the skills and the subagent together. Skills otherwise install standalone with `npx skills add shahrin014/pstack-omni -a <agent>`. `agents/pstack-omni.md` is installed separately, because the skills CLI ships skills only. That file is harness-neutral: `mode: subagent`, no model, and a skill fallback that covers every supported harness. `/setup-pstack` sets the model from `~/.config/pstack/models.json`, so no install rewrites its frontmatter.
 
 The author's name, handle, and bio stay as written (`poteto`, `https://x.com/poteto`, "at Cursor"). This is a fork, not a rebrand.
@@ -60,13 +60,13 @@ Before any snapshot sync has happened, the baseline is the end of the imported u
 
 Upstream changes arrive written for Cursor. Before committing a merge, walk this list over the diff:
 
-1. **Tool names become operations.** No `Task`, `subagent_type`, `generalPurpose`, `readonly`, `run_in_background`, `environment: "cloud"`, `cloud_base_branch`, `file_attachments`, or `AskQuestion` in skill instructions, `agents/`, or `README.md` (TypeScript's `readonly` fields under `scripts/` are fine). Say spawn a subagent, read-only, in the background, isolated checkout, structured-choice question. Map each operation in `docs/harness/*.md`.
-2. **Model slugs stay in `skills/setup-pstack/`.** Everywhere else uses role keys or model names (Opus 5.5, Fable 5.2, Gemini 4 Neon) and says "the harness's top reasoning level" instead of `xhigh`. The `pstack-omni` agent carries no model, so each harness sets it from `~/.config/pstack/models.json` at install.
+1. **Tool names become operations.** No `Task`, `subagent_type`, `generalPurpose`, `readonly`, `run_in_background`, `environment: "cloud"`, `cloud_base_branch`, `file_attachments`, or `AskQuestion` in skill instructions, `agents/`, or `README.md` (TypeScript's `readonly` fields under `scripts/` are fine). Say spawn a subagent, read-only, in the background, isolated checkout, structured-choice question. Map each operation in `skills/pstack-mode/references/*.md`.
+2. **Model slugs stay in `skills/setup-pstack/`.** Everywhere else uses role keys or model names (Opus 5.5, Fable 5.2, Gemini 4 Neon) and says "the harness's top reasoning level" instead of `xhigh`. The harness maps may quote a Cursor slug as the left side of a translation. The `pstack-omni` agent carries no model, so each harness sets it from `~/.config/pstack/models.json` at install.
 3. **Paths get a harness-neutral home.** The model rule moved: skills read `~/.config/pstack/models.json`, and `/setup-pstack` renders it to `~/.cursor/rules/pstack-models.mdc` or `~/.claude/rules/pstack-models.md`. Two Cursor path families remain: the skills roots (`.cursor/skills/`, `~/.cursor/skills/`, `plugins/cache/`) and transcripts (`~/.cursor/projects/<slug>/agent-transcripts/`). When one moves, update every skill that reads it; until then, add no more.
 4. **Cursor-only features get a capability line.** Bugbot, Automations, Projects and cloud agents, Custom Modes, and `/loop` do not exist everywhere. Keep that behaviour behind the existing `Skipped in <harness>: <step>. <reason>.` convention.
 5. **Preserve what is genuinely Cursor's.** Product names, `cursor.com` and `api2.cursor.sh` URLs, `.cursor/...` paths that name real Cursor files, `endCursor` identifiers in `scripts/watch-pr/`, and the author's bio. Never blind-replace `cursor`.
-6. **Docs links in skills are absolute.** Skills install outside this repo, so repo-relative links (`../../docs/guide/...`) become `https://github.com/shahrin014/pstack-omni/blob/main/...`.
-7. **Update `docs/harness/`.** Every harness-specific mapping lives there. When a change adds a tool-dependent step, add its row for each supported harness. Supported harnesses today: OpenCode (primary, `docs/harness/opencode.md`), Claude Code (`docs/harness/claude-code.md`), and Cursor as the upstream reference.
+6. **Docs links in skills are absolute.** Skills install outside this repo, so repo-relative links (`../../docs/guide/...`) become `https://github.com/shahrin014/pstack-omni/blob/main/...`. The exception is the harness maps: they ship inside `skills/pstack-mode/references/` and every skill links them relatively, so an install reads them offline.
+7. **Update the harness maps.** Every harness-specific mapping lives in `skills/pstack-mode/references/` (`lookups.md`, `opencode.md`, `claude-code.md`), which is the copy that ships with the skill. `docs/harness/` holds a generated copy for the repo and the guide; run `node scripts/sync-harness-docs.mjs` after editing the references, and never edit `docs/harness/` by hand. When a change adds a tool-dependent step, add its row for each supported harness. Supported harnesses today: OpenCode (primary, `skills/pstack-mode/references/opencode.md`), Claude Code (`skills/pstack-mode/references/claude-code.md`), and Cursor as the upstream reference.
 
 Commit the sync and the adaptation together on `main`, with the upstream commit named in the message:
 
@@ -81,11 +81,15 @@ Commit on `main`.
 ## Verify before commit
 
 ```bash
-# no upstream names, no Cursor protocol leaked into skills
-git grep -nE 'poteto-(mode|agent|help)|subagent_type|generalPurpose|run_in_background|environment: "cloud"|AskQuestion|\bTask\b' -- skills agents README.md docs/guide
+# docs/harness/ must match the maps that ship in the skill
+node scripts/sync-harness-docs.mjs --check
 
-# model slugs outside the model-config skill
-git grep -nE 'claude-[a-z0-9]+-[0-9]|gemini-[0-9]|grok-[0-9]' -- skills ':!skills/setup-pstack'
+# no upstream names, no Cursor protocol leaked into skills
+# (the harness maps are the one place Cursor names belong)
+git grep -nE 'poteto-(mode|agent|help)|subagent_type|generalPurpose|run_in_background|environment: "cloud"|AskQuestion|\bTask\b' -- skills agents README.md docs/guide ':!skills/pstack-mode/references'
+
+# model slugs outside the model-config skill and the translation tables
+git grep -nE 'claude-[a-z0-9]+-[0-9]|gemini-[0-9]|grok-[0-9]' -- skills ':!skills/setup-pstack' ':!skills/pstack-mode/references'
 ```
 
 Both should print nothing. Then check that relative links still resolve:

@@ -5,7 +5,7 @@ description: Configure which models pstack uses per role and at what reasoning b
 
 # Setup pstack
 
-Write `~/.config/pstack/models.json`, the one place pstack's per-role models live. Then ensure the harness's `pstack-omni` agent exists, set its model line, and render the rule the harness reads if it reads one. Every other pstack skill names a role, never a model. The [harness doc](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/lookups.md) for this session spells the paths and the model spelling.
+Write `~/.config/pstack/models.json`, the one place pstack's per-role models live. Then ensure the harness's `pstack-omni` agent exists, set its model line, and render the rule the harness reads if it reads one. Every other pstack skill names a role, never a model. The [harness doc](../pstack-mode/references/lookups.md) for this session spells the paths and the model spelling.
 
 ## The config
 
@@ -44,7 +44,7 @@ That block is the `large` defaults. `variant` is `fast` only for a model that ha
 
 ## Where it is read
 
-The config is the only artifact pstack writes. The [harness doc](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/lookups.md) for this session spells where the rendered artifacts go and how a model is spelled there. Every harness reads the `pstack-omni` subagent; some also load a rule file with one line per role. The `pstack-omni` agent's `model:` line carries the `feature, refactoring` role. The other roles have no agent to hold them, so they stay in the config and setup names them in its report. Runtime skills take the model from the agent they spawn, so they pass none.
+The config is the only artifact pstack writes. The [harness doc](../pstack-mode/references/lookups.md) for this session spells where the rendered artifacts go and how a model is spelled there. Every harness reads the `pstack-omni` subagent; some also load a rule file with one line per role. The `pstack-omni` agent's `model:` line carries the `feature, refactoring` role. The other roles have no agent to hold them, so they stay in the config and setup names them in its report. Runtime skills take the model from the agent they spawn, so they pass none.
 
 ## Steps
 
@@ -107,7 +107,7 @@ Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, and on
 
 ### 6. Ensure the pstack-omni agent, then render
 
-Write the artifacts this harness reads from the config. They are generated, so a change made here is lost on the next run; edit the config instead. The [harness doc](https://github.com/shahrin014/pstack-omni/blob/main/docs/harness/lookups.md) for this session names the agent root, the rule path, the model spelling, and what this harness skips; follow it.
+Write the artifacts this harness reads from the config. They are generated, so a change made here is lost on the next run; edit the config instead. The [harness doc](../pstack-mode/references/lookups.md) for this session names the agent root, the rule path, the model spelling, and what this harness skips; follow it.
 
 **Ensure the pstack-omni agent.** The repo ships this delegate as `agents/pstack-omni.md`. Check the harness's agent root for `pstack-omni.md`. If it is missing, copy it there from the repo as it is; the file is harness-neutral and needs no frontmatter rewrite. If it exists, leave the body alone. Then set or replace the `model:` line on that file from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Say which file you created and which you left. Do not set a `default_agent`: `pstack-omni` is a delegate, so it cannot be the default agent; a session gets the pstack-mode style by asking for `@pstack-mode`.
 
