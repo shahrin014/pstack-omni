@@ -9,12 +9,17 @@ Write `~/.config/pstack/models.json`, the one place pstack's per-role models liv
 
 ## The config
 
-One entry per role. An entry is a model plus its reasoning level, `inherit-parent` for the session's model, or a list of entries for a panel. A model is a family, not a slug, so the renderer owns the spelling.
+One entry per role. An entry is a model plus its reasoning level, `inherit-parent` for the session's model, or a list of entries for a panel. A model is a family, not a slug, so the renderer owns the spelling. `models` maps a family to the harness's native id and is present only where the harness selects a model per spawn; the ids below show the shape, and `/setup-pstack` fills in the ones it detected. `variant` is Cursor's fast slug, so a harness with no fast variant drops it.
 
 ```json
 {
   "version": 1,
   "budget": "large",
+  "models": {
+    "claude-opus-5-5": "openrouter/anthropic/claude-opus-5.5",
+    "claude-fable-5-2": "openrouter/anthropic/claude-fable-5.2",
+    "gemini-4-neon": "openrouter/google/gemini-4-neon"
+  },
   "roles": {
     "feature, refactoring": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
     "bug-fix": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
@@ -40,17 +45,17 @@ One entry per role. An entry is a model plus its reasoning level, `inherit-paren
 }
 ```
 
-That block is the `large` defaults. `variant` is `fast` only for a model that has a fast variant.
+That block is the `large` defaults; the `models` ids show the shape, not a required provider. `variant` is `fast` only for a model that has a fast variant.
 
 ## Where it is read
 
-The config is the only artifact pstack writes. The [harness doc](../pstack-mode/references/lookups.md) for this session spells where the rendered artifacts go and how a model is spelled there. Every harness reads the `pstack-omni` subagent; some also load a rule file with one line per role. The `pstack-omni` agent's `model:` line carries the `feature, refactoring` role. The other roles have no agent to hold them, so they stay in the config and setup names them in its report. Runtime skills take the model from the agent they spawn, so they pass none.
+The config is the only artifact pstack writes. The [harness doc](../pstack-mode/references/lookups.md) for this session spells where the rendered artifacts go and how a model is spelled there. Every harness reads the `pstack-omni` subagent; some also load a rule file with one line per role. The `pstack-omni` agent's `model:` line carries the `feature, refactoring` role and is the default when a spawn passes no model. Every other role reaches its spawn one of two ways: a harness with a rule reads the role line, and a harness with no rule file that selects a model per spawn reads the role from the config and passes it on the call. On that harness, also record the harness's native id for each family in `models`, because a family name is not a valid id there. No role falls back silently: if a role has neither a rule line nor a resolved native id, setup marks it not established in its report.
 
 ## Steps
 
 ### 1. Detect available models
 
-Enumerate the models and reasoning levels this harness accepts for a subagent or an agent. That is the dependable source. If the harness also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the models they have access to. Never write a real model you have not confirmed is available. `inherit-parent` is always valid even though it is not a detected model.
+Enumerate the models and reasoning levels this harness accepts for a subagent or an agent. That is the dependable source. If the harness also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the models they have access to. Never write a real model you have not confirmed is available. `inherit-parent` is always valid even though it is not a detected model. When the harness has no rule file and selects a model per spawn, also record its native id for each family; a family name such as `claude-opus-5-5` is portable, while the provider id is not.
 
 ### 2. Load current state
 
@@ -74,12 +79,17 @@ Every real model written must be in the detected set and at `xhigh` or below. `i
 
 ### 5. Write the config
 
-Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, and one entry per role, using the same role labels pstack-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
+Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, one entry per role, and, on a harness with no rule file that selects a model per spawn, `models` mapping each family to the id step 1 detected. Overwrite the whole file so re-runs stay idempotent. Shape:
 
 ```json
 {
   "version": 1,
   "budget": "large",
+  "models": {
+    "claude-opus-5-5": "openrouter/anthropic/claude-opus-5.5",
+    "claude-fable-5-2": "openrouter/anthropic/claude-fable-5.2",
+    "gemini-4-neon": "openrouter/google/gemini-4-neon"
+  },
   "roles": {
     "feature, refactoring": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
     "bug-fix": { "model": "claude-opus-5-5", "level": "xhigh", "variant": "fast" },
@@ -111,13 +121,13 @@ Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, and on
 
 Write the artifacts this harness reads from the config. They are generated, so a change made here is lost on the next run; edit the config instead. The [harness doc](../pstack-mode/references/lookups.md) for this session names the agent root, the rule path, the model spelling, and what this harness skips; follow it.
 
-**Ensure the pstack-omni agent.** The repo ships this delegate as `agents/pstack-omni.md`. Check the harness's agent root for `pstack-omni.md`. If it is missing, copy it there from the repo as it is; the file is harness-neutral and needs no frontmatter rewrite. If it exists, leave the body alone. Then set or replace the `model:` line on that file from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Say which file you created and which you left. Do not set a `default_agent`: `pstack-omni` is a delegate, so it cannot be the default agent; a session gets the pstack-mode style by asking for `@pstack-mode`.
+**Ensure the pstack-omni agent.** The repo ships this delegate as `agents/pstack-omni.md`. Check the harness's agent root for `pstack-omni.md`. If it is missing, copy it there from the repo as it is; the file is harness-neutral and needs no frontmatter rewrite. If it exists, leave the body alone. Then set or replace the `model:` line on that file from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Say which file you created and which you left. On a harness with no rule file that selects a model per spawn, say that no role agents are needed and name the roles that use that path. On every harness, name each role whose family has no `models` entry and no rule line as not established, and use the session model for it. Do not set a `default_agent`: `pstack-omni` is a delegate, so it cannot be the default agent; a session gets the pstack-mode style by asking for `@pstack-mode`.
 
-**Render the rule.** A harness that loads a rule file every session renders it from the config: the comment lines, a `# budget` line with the chosen label and the level that label names, and one line per role in that harness's spelling, each list comma-separated, `inherit-parent` as written. Overwrite the whole file. A harness that reads agent models instead writes no rule; say so. The other roles have no agent to hold them, so they stay in the config; name them in the report.
+**Render the rule.** A harness that loads a rule file every session renders it from the config: the comment lines, a `# budget` line with the chosen label and the level that label names, and one line per role in that harness's spelling, each list comma-separated, `inherit-parent` as written. Overwrite the whole file. A harness that reads agent models instead writes no rule; say so, and name the roles that reach their spawn from the config and any family it could not resolve.
 
 ### 7. Confirm
 
-Tell the user the config was written and which artifacts this harness now reads. Say that the rendered rule or agents apply to new sessions, and that most harnesses reload config on save. Re-running this skill updates both. A session gets the pstack-mode style by asking for `@pstack-mode`.
+Tell the user the config was written and which artifacts this harness now reads. Say that the rendered rule or agents apply to new sessions, and that most harnesses reload config on save. Name the roles that are passed per spawn and any role marked not established. Re-running this skill updates both. A session gets the pstack-mode style by asking for `@pstack-mode`.
 
 ### 8. Offer a verification skill (optional)
 

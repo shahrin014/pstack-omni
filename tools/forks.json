@@ -18,7 +18,7 @@
     "skills/arena/SKILL.md": {
       "kind": "different",
       "since": "aeca6e93",
-      "why": "Reads the arena runner and judge roles from the config, says when a panel is not diverse, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
+      "why": "Reads the arena runner and judge roles from the config, passes each seat's model on its spawn, says when a panel is not diverse, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
     },
     "skills/automate-me/SKILL.md": {
       "kind": "different",
@@ -43,7 +43,7 @@
     "skills/interrogate/SKILL.md": {
       "kind": "different",
       "since": "3928af32",
-      "why": "Reads the interrogate reviewers role from the config and says general worker instead of generalPurpose (rules 1-2)."
+      "why": "Reads the interrogate reviewers role from the config, passes each reviewer's model on its spawn, and says general worker instead of generalPurpose (rules 1-2)."
     },
     "skills/maintain-verification-skill/SKILL.md": {
       "kind": "different",
@@ -203,7 +203,7 @@
     "skills/setup-pstack/SKILL.md": {
       "kind": "different",
       "since": "aeca6e93",
-      "why": "Reads and writes ~/.config/pstack/models.json, renders the harness rule and agent, migrates old rules, refuses a second pstack- install, and drops Cursor-only Task and model fields (rules 2-4)."
+      "why": "Reads and writes ~/.config/pstack/models.json, renders the harness rule and agent, records each family's native id where the harness has no rule, migrates old rules, refuses a second pstack- install, and drops Cursor-only Task and model fields (rules 2-4)."
     },
     "skills/show-me-your-work/SKILL.md": {
       "kind": "different",
@@ -213,7 +213,7 @@
     "skills/swarm/SKILL.md": {
       "kind": "different",
       "since": "aeca6e93",
-      "why": "Reads the swarm workers role, says isolated checkout instead of environment: cloud, and drops cloud_base_branch (rules 1-2)."
+      "why": "Reads the swarm workers role, passes that model on each spawn, says isolated checkout instead of environment: cloud, and drops cloud_base_branch (rules 1-2)."
     }
   }
 }

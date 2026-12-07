@@ -27,14 +27,16 @@ The [setup guide](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide
 
 | In a skill | In OpenCode |
 | --- | --- |
-| A role line (`feature, refactoring`, `swarm workers`, and so on) | Pass `model: <provider>/<model>` on the `subagent` call, or set it on the agent's `model:` line. The call wins, and the line is the default when the call passes none. |
-| A model name (Opus 5.5, Fable 5.2, Gemini 4 Neon) | The provider's id for it, `provider/model`, with `#variant` where it exposes reasoning levels, such as `anthropic/claude-opus-5-5#xhigh`. |
-| A Cursor slug (`claude-opus-5-5-xhigh-fast`) | Never pass it to OpenCode. Translate it to the provider id and variant, or omit the model. |
+| A role line (`feature, refactoring`, `swarm workers`, and so on) | Resolve the role's `model` through the config's `models` map to the harness's native id, append `#<level>`, and pass it as `model:` on the `subagent` call. The call wins over the agent's line. |
+| A model name (Opus 5.5, Fable 5.2, Gemini 4 Neon) | The `models` entry `/setup-pstack` detected, such as `openrouter/anthropic/claude-opus-5.5`. Provider ids vary, so use the detected id instead of assuming a prefix. |
+| A Cursor slug (`claude-opus-5-5-xhigh-fast`) | Never pass it to OpenCode. Resolve the family through `models` instead. |
+| Cursor's `variant: fast` | OpenCode has no fast variant. Use the `#<level>` variant from the config and drop `variant`. |
 | `inherit-parent` | Pass no `model` on the spawn and leave the agent's `model:` line off, so the child inherits the session model. |
-| One model per panel seat | Pass a different `model` on each spawn. One agent can run every seat. |
+| One model per panel seat | Pass each seat's resolved model on its spawn. One agent can run every seat. |
 | "The harness's top reasoning level" | The highest variant your provider exposes for that model. |
+| A family with no `models` entry | Not established: use the session model for that seat and say so in the verdict. Do not guess a provider id. |
 
-The workflow skills read `~/.config/pstack/models.json` for per-role choices. `/setup-pstack` writes it and puts the `feature, refactoring` role on the `pstack-omni` agent's `model:` line. A spawn's `model` wins over that line, and an agent with no line inherits the session model. The other roles stay in the config, and setup names them in its report.
+The workflow skills read `~/.config/pstack/models.json` for per-role choices. `/setup-pstack` writes it, records the native id for each family in `models`, and puts the `feature, refactoring` role on the `pstack-omni` agent's `model:` line. Resolve every other role through `models` and pass it on the spawn, so a panel's seats really run on different models. A spawn's `model` wins over the agent's line, and an agent with no line inherits the session model. Only `pstack-omni` needs an agent; setup writes no role agents.
 
 ## Skills and discovery
 
@@ -48,13 +50,15 @@ Slash commands are a separate registry: `.opencode/commands/*.md` are prompt tem
 
 `pstack-omni` is an agent file, not a skill; the setup guide registers it. It carries `mode: subagent` and, after `/setup-pstack`, the `feature, refactoring` model on its `model:` line. The `subagent` tool has no `background` field; every child runs in the background and returns a `sessionID`. A call's `model` wins over the agent's line, and an agent with no line inherits the session model.
 
+Only `pstack-omni` is required. Every other role is passed as a `model` on its spawn, so `/setup-pstack` writes no role agents and setup names any role whose family it could not resolve.
+
 Its fallback skill search covers the project and user skills roots in the [skills lookup](lookups.md#skills-roots) and needs no edit. The adapter installs the file already adapted; a manual install changes only the frontmatter, never the body.
 
 ## Rules and instructions
 
 There is no `~/.cursor/rules/` equivalent. OpenCode reads `AGENTS.md` from the project, `~/.config/opencode/AGENTS.md` globally, and any paths listed in the `instructions` array.
 
-`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The render is the `pstack-omni` agent: check `~/.config/opencode/agents/pstack-omni.md`. If it is missing, copy the repo's `agents/pstack-omni.md` there as it is. Then set or replace the `model:` line from `feature, refactoring`, or remove the line when that role is `inherit-parent`. If it exists, leave the body and only update the model line. It does not set a `default_agent`: `pstack-omni` is a `mode: subagent` delegate, so a session gets the pstack-mode style by asking for `@pstack-mode`. The other roles have no agent, so they stay in the config.
+`/setup-pstack` writes `~/.config/pstack/models.json`, then renders. OpenCode has no rule file to write, so write one `Skipped in OpenCode: the model rule. There is no rules file to write.` line and go on. The render is the `pstack-omni` agent: check `~/.config/opencode/agents/pstack-omni.md`. If it is missing, copy the repo's `agents/pstack-omni.md` there as it is. Then set or replace the `model:` line from `feature, refactoring`, resolved through `models` with `#<level>`, or remove the line when that role is `inherit-parent`. If it exists, leave the body and only update the model line. It does not set a `default_agent`: `pstack-omni` is a `mode: subagent` delegate, so a session gets the pstack-mode style by asking for `@pstack-mode`. The other roles are passed on the spawn from the config; setup names them and any it could not resolve.
 
 ## Transcripts
 
