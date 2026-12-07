@@ -80,6 +80,8 @@ Commit on `main`.
 
 ## Verify before commit
 
+CI runs these checks plus the `watch-pr` and `statechart` suites on every pull request and on `main`; the commands below are for a local run.
+
 ```bash
 # docs/harness/ must match the maps that ship in the skill
 node scripts/sync-harness-docs.mjs --check

@@ -18,5 +18,59 @@ jobs:
           node-version: 22
       - name: Harness maps match docs/harness
         run: node scripts/sync-harness-docs.mjs --check
+
       - name: Skill flags match the documented set
         run: node scripts/check-skill-flags.mjs
+
+      - name: No upstream names or Cursor protocol in skills
+        run: |
+          ! git grep -nE 'poteto-(mode|agent|help)|subagent_type|generalPurpose|run_in_background|environment: "cloud"|AskQuestion|\bTask\b' -- skills agents README.md docs/guide ':!skills/pstack-mode/references'
+
+      - name: No Cursor model slugs outside the model-config skill
+        run: |
+          ! git grep -nE 'claude-[a-z0-9]+-[0-9]|gemini-[0-9]|grok-[0-9]' -- skills ':!skills/setup-pstack' ':!skills/pstack-mode/references'
+
+      - name: Relative links resolve
+        run: |
+          python3 - <<'PY'
+          import re, os, glob
+          bad = []
+          for f in glob.glob('**/*.md', recursive=True):
+              for m in re.finditer(r'\]\(([^)\s]+)\)', open(f, encoding='utf-8').read()):
+                  p = m.group(1).split('#')[0]
+                  if p and '://' not in p and not p.startswith('mailto:'):
+                      if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(f), p))):
+                          bad.append((f, p))
+          print(len(bad), 'broken relative links', bad[:10])
+          raise SystemExit(1 if bad else 0)
+          PY
+
+  watch-pr:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/pstack-mode/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Test
+        run: bun test watch-pr
+
+  statechart:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/statechart/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Test
+        run: npm test
