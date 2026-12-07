@@ -39,6 +39,8 @@ When the model config is missing and it matters, ask whether the user wants to p
 2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and ensures the `pstack-omni` agent exists with the right model, writing a rule where the harness reads one. The result applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/pstack-mode`, a goal, and a check that can pass or fail.
 
+Do not install pstack-claude alongside this fork: both register `pstack-` skill and agent ids, so one harness must pick one project.
+
 Installing changes nothing until the user invokes a skill. Only `/setup-pstack` loads from the user's words. The [README](https://github.com/shahrin014/pstack-omni/blob/main/README.md) and [guide page 1](https://github.com/shahrin014/pstack-omni/blob/main/docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
 If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget or cheaper models. A role set to `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/pstack-mode` for work that needs rigor.

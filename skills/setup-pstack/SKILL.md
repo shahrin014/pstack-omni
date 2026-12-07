@@ -107,6 +107,8 @@ Write `~/.config/pstack/models.json` with `version`, the chosen `budget`, and on
 
 ### 6. Ensure the pstack-omni agent, then render
 
+**Refuse a second `pstack-` install.** The skill and agent roots can hold another project that uses the same prefix, such as pstack-claude, which registers `pstack-<skill>` and `pstack:<agent>`. This fork's only `pstack-` ids are `pstack-mode`, `pstack-help`, and the `pstack-omni` agent; its other skills use plain names. List the harness's skill and agent roots from the [harness doc](../pstack-mode/references/lookups.md). If a root holds any other `pstack-` id, stop, name the id and path, and tell the user to uninstall one project before rerunning. Do not overwrite or delete it.
+
 Write the artifacts this harness reads from the config. They are generated, so a change made here is lost on the next run; edit the config instead. The [harness doc](../pstack-mode/references/lookups.md) for this session names the agent root, the rule path, the model spelling, and what this harness skips; follow it.
 
 **Ensure the pstack-omni agent.** The repo ships this delegate as `agents/pstack-omni.md`. Check the harness's agent root for `pstack-omni.md`. If it is missing, copy it there from the repo as it is; the file is harness-neutral and needs no frontmatter rewrite. If it exists, leave the body alone. Then set or replace the `model:` line on that file from `feature, refactoring`, or remove the line when that role is `inherit-parent`. Say which file you created and which you left. Do not set a `default_agent`: `pstack-omni` is a delegate, so it cannot be the default agent; a session gets the pstack-mode style by asking for `@pstack-mode`.

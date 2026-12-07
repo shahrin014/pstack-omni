@@ -29,6 +29,8 @@ npx skills add shahrin014/pstack-omni -a claude-code -g --skill '*' -y
 
 `pstack-mode` delegates to the `pstack-omni` subagent, so install that too. The [Claude Code adapter](../harness/claude-code.md) covers installing it under `~/.claude/agents/` and the other differences. Claude Code loads a skill by name, so ask for `/pstack-mode`; `/setup-pstack` writes `~/.config/pstack/models.json` and renders it to `~/.claude/rules/pstack-models.md`.
 
+Do not install pstack-claude alongside this fork. Both projects register `pstack-` skill and agent ids, so one harness must pick one project; a second `pstack-` registration is an installation collision, not a shared namespace.
+
 ## Pick your models
 
 Run:
