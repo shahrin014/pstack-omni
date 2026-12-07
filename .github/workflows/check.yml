@@ -22,6 +22,9 @@ jobs:
       - name: Skill flags match the documented set
         run: node scripts/check-skill-flags.mjs
 
+      - name: Every divergence is declared
+        run: node scripts/check-divergence.mjs
+
       - name: No upstream names or Cursor protocol in skills
         run: |
           ! git grep -nE 'poteto-(mode|agent|help)|subagent_type|generalPurpose|run_in_background|environment: "cloud"|AskQuestion|\bTask\b' -- skills agents README.md docs/guide ':!skills/pstack-mode/references'

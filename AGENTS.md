@@ -43,6 +43,15 @@ git commit
 git update-ref refs/upstream/pstack "$snap"
 ```
 
+Then refresh the divergence manifest and reconcile the registry, before or after the commit:
+
+```bash
+node scripts/check-divergence.mjs --write
+node scripts/check-divergence.mjs
+```
+
+`tools/forks.json` records every intentional difference from the baseline with a `kind`, the commit that introduced it (`since`), and a `why`. The generated `tools/upstream-baseline.json` holds a hash per upstream file so the check runs without the baseline ref. After the sync, add an entry for each new divergence, drop an entry whose file now matches upstream, and let the check pass.
+
 Moving the baseline only after the adapted merge commits keeps the next sync's merge base correct. Renames are followed automatically, so an edit to a file this fork renamed lands in the renamed copy. Conflicts appear only where upstream and this fork changed the same lines: take upstream's intent into the renamed path, then re-apply the rules below.
 
 `git subtree pull --prefix=pstack` does not apply, because the subtree sits at this repo's root. A plain `git merge upstream/main` would bring in every sibling plugin. `git merge -s subtree` cannot help either, because this history comes from a subtree split and shares no ancestors with upstream.
@@ -67,6 +76,7 @@ Upstream changes arrive written for Cursor. Before committing a merge, walk this
 5. **Preserve what is genuinely Cursor's.** Product names, `cursor.com` and `api2.cursor.sh` URLs, `.cursor/...` paths that name real Cursor files, `endCursor` identifiers in `scripts/watch-pr/`, and the author's bio. Never blind-replace `cursor`.
 6. **Docs links in skills are absolute.** Skills install outside this repo, so repo-relative links (`../../docs/guide/...`) become `https://github.com/shahrin014/pstack-omni/blob/main/...`. The exception is the harness maps: they ship inside `skills/pstack-mode/references/` and every skill links them relatively, so an install reads them offline.
 7. **Update the harness maps.** Every harness-specific mapping lives in `skills/pstack-mode/references/` (`lookups.md`, `opencode.md`, `claude-code.md`), which is the copy that ships with the skill. `docs/harness/` holds a generated copy for the repo and the guide; run `node scripts/sync-harness-docs.mjs` after editing the references, and never edit `docs/harness/` by hand. When a change adds a tool-dependent step, add its row for each supported harness. Supported harnesses today: OpenCode (primary, `skills/pstack-mode/references/opencode.md`), Claude Code (`skills/pstack-mode/references/claude-code.md`), and Cursor as the upstream reference.
+8. **Declare the divergence.** `tools/forks.json` is the record of every intentional difference from the baseline. A content change, an added file, or a removal with no entry fails `node scripts/check-divergence.mjs`. Add `kind`, `since`, and `why` for each one; it is what the next sync reads instead of rediscovering the edit from context.
 
 Commit the sync and the adaptation together on `main`, with the upstream commit named in the message:
 
@@ -88,6 +98,9 @@ node scripts/sync-harness-docs.mjs --check
 
 # the explicit-load flag set stays deliberate (see skills/pstack-mode/references/opencode.md)
 node scripts/check-skill-flags.mjs
+
+# every difference from upstream is declared in tools/forks.json
+node scripts/check-divergence.mjs
 
 # no upstream names, no Cursor protocol leaked into skills
 # (the harness maps are the one place Cursor names belong)

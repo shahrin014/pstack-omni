@@ -1,0 +1,219 @@
+{
+  "baseline": {
+    "ref": "refs/upstream/pstack",
+    "manifest": "tools/upstream-baseline.json",
+    "renames": {
+      "agents/poteto-agent.md": "agents/pstack-omni.md",
+      "skills/poteto-help": "skills/pstack-help",
+      "skills/poteto-mode": "skills/pstack-mode"
+    }
+  },
+  "scope": ["agents", "skills"],
+  "files": {
+    "agents/pstack-omni.md": {
+      "kind": "different",
+      "since": "7bb169bd",
+      "why": "Replaces agents/poteto-agent.md with the harness-neutral pstack-omni delegate and drops the Cursor model line so each harness sets it from the config (rules 2-3)."
+    },
+    "skills/arena/SKILL.md": {
+      "kind": "different",
+      "since": "aeca6e93",
+      "why": "Reads the arena runner and judge roles from the config, says when a panel is not diverse, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
+    },
+    "skills/automate-me/SKILL.md": {
+      "kind": "different",
+      "since": "aeca6e93",
+      "why": "Marks Automations as Cursor-only, resolves the skills and transcript roots through the lookup, and asks with a structured-choice question (rules 1,3,4)."
+    },
+    "skills/create-verification-skill/SKILL.md": {
+      "kind": "different",
+      "since": "308ecd2d",
+      "why": "Writes the generated verification skill under the harness's project skills root instead of .cursor/skills/ (rule 3)."
+    },
+    "skills/figure-it-out/SKILL.md": {
+      "kind": "different",
+      "since": "aeca6e93",
+      "why": "Routes to pstack-mode instead of poteto-mode (rename)."
+    },
+    "skills/how/SKILL.md": {
+      "kind": "different",
+      "since": "3928af32",
+      "why": "Says spawn one read-only subagent instead of Task with subagent_type and readonly (rule 1)."
+    },
+    "skills/interrogate/SKILL.md": {
+      "kind": "different",
+      "since": "3928af32",
+      "why": "Reads the interrogate reviewers role from the config and says general worker instead of generalPurpose (rules 1-2)."
+    },
+    "skills/maintain-verification-skill/SKILL.md": {
+      "kind": "different",
+      "since": "308ecd2d",
+      "why": "Finds the verification skill under the harness's project skills root instead of .cursor/skills/ (rule 3)."
+    },
+    "skills/make-bot-ui/SKILL.md": {
+      "kind": "different",
+      "since": "89541dec",
+      "why": "Marks the skill Cursor-only and names Cursor Automations in the description (rule 4)."
+    },
+    "skills/no-comments/SKILL.md": {
+      "kind": "different",
+      "since": "aeca6e93",
+      "why": "Spawns the comment-sicko subagent without Task or subagent_type and routes to pstack-mode (rules 1, rename)."
+    },
+    "skills/pstack-help/SKILL.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Renamed from poteto-help; the install and usage text points at the skills CLI, OpenCode and Claude Code, pstack-mode, and the pstack- collision rule (rules 1,3,6)."
+    },
+    "skills/pstack-help/references/prompting.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Routes to pstack-mode instead of poteto-mode (rename)."
+    },
+    "skills/pstack-help/references/recipes.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Gives cron, systemd, or an in-session loop as the fallback where /loop is absent (rule 4)."
+    },
+    "skills/pstack-mode/SKILL.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Renamed from poteto-mode; spawns pstack-omni, reads role models from ~/.config/pstack/models.json, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
+    },
+    "skills/pstack-mode/playbooks/authoring-a-skill.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Falls back to the playbook's own steps where Cursor's create-skill is absent (rule 4)."
+    },
+    "skills/pstack-mode/playbooks/autonomous-run.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Gives /loop a cron, systemd, or in-session fallback (rule 4)."
+    },
+    "skills/pstack-mode/playbooks/autopilot-full.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Uses a local worktree where cloud agents are absent, falls back to unslop for deslop, and gives /loop a timer or in-session fallback (rule 4)."
+    },
+    "skills/pstack-mode/playbooks/babysit.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Routes to pstack-mode and the pstack-omni subagent (rename)."
+    },
+    "skills/pstack-mode/playbooks/bug-fix.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Gives /loop a timer or in-session fallback and reads the bug-fix role from the config (rules 2,4)."
+    },
+    "skills/pstack-mode/playbooks/eval.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Reads the swarm workers role for dispatch agents and resolves transcripts through the lookup instead of a Cursor path (rules 2-3)."
+    },
+    "skills/pstack-mode/playbooks/feature.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Reads the feature, refactoring role from ~/.config/pstack/models.json (rule 2)."
+    },
+    "skills/pstack-mode/playbooks/hillclimb.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Reads the hillclimb role from ~/.config/pstack/models.json (rule 2)."
+    },
+    "skills/pstack-mode/playbooks/opening-a-pr.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Falls back to unslop where the cursor-team-kit deslop skill is absent (rule 4)."
+    },
+    "skills/pstack-mode/playbooks/perf-issue.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Reads the perf-issue role from ~/.config/pstack/models.json (rule 2)."
+    },
+    "skills/pstack-mode/playbooks/refactoring.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Reads the feature, refactoring role from ~/.config/pstack/models.json (rule 2)."
+    },
+    "skills/pstack-mode/playbooks/session-pickup.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Resolves the transcript store through the lookup instead of a Cursor path (rule 3)."
+    },
+    "skills/pstack-mode/playbooks/shipping.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Uses a local worktree where cloud agents are absent, accepts a verification skill as the live lane, and gives /loop a timer or in-session fallback (rule 4)."
+    },
+    "skills/pstack-mode/playbooks/visual-parity.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Gives /loop a timer or in-session fallback (rule 4)."
+    },
+    "skills/pstack-mode/references/bugbot-triage.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Generalizes Bugbot to any review bot triaged with the forge command (rule 4)."
+    },
+    "skills/pstack-mode/references/claude-code.md": {
+      "kind": "added",
+      "since": "ecd9318c",
+      "why": "New harness map for Claude Code, which upstream does not ship because it targets Cursor (rule 7)."
+    },
+    "skills/pstack-mode/references/lookups.md": {
+      "kind": "added",
+      "since": "ecd9318c",
+      "why": "New harness-neutral lookup for skills, agents, rules, and transcripts that every skill reads (rules 3,7)."
+    },
+    "skills/pstack-mode/references/opencode.md": {
+      "kind": "added",
+      "since": "ecd9318c",
+      "why": "New harness map for OpenCode, the primary target, which upstream does not ship (rule 7)."
+    },
+    "skills/pstack-mode/scripts/bootstrap.ts": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Renames the install-key marker to .pstack-mode-tools-install-key (rename)."
+    },
+    "skills/pstack-mode/scripts/bun.lock": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Renames the workspace package to @cursor-skill/pstack-mode-tools (rename)."
+    },
+    "skills/pstack-mode/scripts/package.json": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Renames the package to @cursor-skill/pstack-mode-tools (rename)."
+    },
+    "skills/pstack-mode/scripts/worktree-audit.sh": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Reads a file-based transcript folder from the lookup via --transcripts or PSTACK_TRANSCRIPTS_DIR instead of a Cursor path (rule 3)."
+    },
+    "skills/recall/SKILL.md": {
+      "kind": "different",
+      "since": "aeca6e93",
+      "why": "Marks recall Cursor-only until an OpenCode transcript backend exists and resolves the store through the lookup (rules 3-4)."
+    },
+    "skills/reflect/SKILL.md": {
+      "kind": "different",
+      "since": "89541dec",
+      "why": "Marks reflect Cursor-only and replaces the plugins/cache path with the skills lookup (rules 3-4)."
+    },
+    "skills/setup-pstack/SKILL.md": {
+      "kind": "different",
+      "since": "aeca6e93",
+      "why": "Reads and writes ~/.config/pstack/models.json, renders the harness rule and agent, migrates old rules, refuses a second pstack- install, and drops Cursor-only Task and model fields (rules 2-4)."
+    },
+    "skills/show-me-your-work/SKILL.md": {
+      "kind": "different",
+      "since": "aeca6e93",
+      "why": "Resolves the transcript store through the lookup and routes to pstack-mode (rules 1,3)."
+    },
+    "skills/swarm/SKILL.md": {
+      "kind": "different",
+      "since": "aeca6e93",
+      "why": "Reads the swarm workers role, says isolated checkout instead of environment: cloud, and drops cloud_base_branch (rules 1-2)."
+    }
+  }
+}
