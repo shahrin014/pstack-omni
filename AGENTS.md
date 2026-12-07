@@ -84,6 +84,9 @@ Commit on `main`.
 # docs/harness/ must match the maps that ship in the skill
 node scripts/sync-harness-docs.mjs --check
 
+# the explicit-load flag set stays deliberate (see skills/pstack-mode/references/opencode.md)
+node scripts/check-skill-flags.mjs
+
 # no upstream names, no Cursor protocol leaked into skills
 # (the harness maps are the one place Cursor names belong)
 git grep -nE 'poteto-(mode|agent|help)|subagent_type|generalPurpose|run_in_background|environment: "cloud"|AskQuestion|\bTask\b' -- skills agents README.md docs/guide ':!skills/pstack-mode/references'

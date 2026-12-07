@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  harness-docs:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,3 +18,5 @@ jobs:
           node-version: 22
       - name: Harness maps match docs/harness
         run: node scripts/sync-harness-docs.mjs --check
+      - name: Skill flags match the documented set
+        run: node scripts/check-skill-flags.mjs

@@ -40,7 +40,7 @@ The workflow skills read `~/.config/pstack/models.json` for per-role choices. `/
 
 OpenCode discovers skills from the project and user roots in the [skills lookup](lookups.md#skills-roots). `npx skills add … -a opencode -g` writes the user root.
 
-Load a skill yourself by mentioning `@pstack-mode`. `disable-model-invocation: true` is honored and sets `autoinvoke: false`, so pstack's mode and help skills stay out of the model's advertised list but still load by id. The `opencode/autoinvoke` metadata key overrides it.
+Load a skill yourself by mentioning `@pstack-mode`. On OpenCode v2.3.2, `disable-model-invocation: true` is honored as `opencode/autoinvoke: false`: the skill leaves the model's advertised list at each step and still loads by exact ID through the `skill` tool or `@skill-id`. Every pstack skill except `setup-pstack` carries the flag, so load a routed skill by the ID that `pstack-mode` or its playbook names instead of waiting for it to appear in the list. `metadata.opencode/autoinvoke: true` opts one skill back into the list and overrides the flag. `node scripts/check-skill-flags.mjs` fails when the set changes without an update here.
 
 Slash commands are a separate registry: `.opencode/commands/*.md` are prompt templates, not skills. A command can set `agent`, `model`, and `subagent: true`, which is the closest equivalent to a Cursor custom mode.
 
