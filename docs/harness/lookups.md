@@ -36,6 +36,8 @@ The active workspace's transcript is the record that harness keeps for this sess
 | --- | --- |
 | Cursor | `~/.cursor/projects/<slug>/agent-transcripts/<uuid>/<uuid>.jsonl`. The slug drops the leading `/` and turns each `/` into `-`, so `/Users/you/proj` becomes `Users-you-proj`. |
 | Claude Code | `~/.claude/projects/<slug>/<session>.jsonl`. The slug turns each `/` and `.` into `-`, so `/Users/you/proj` becomes `-Users-you-proj`. The newest `.jsonl` directly in that folder is the current session; its `<session>/subagents/` folder holds subagent transcripts. |
-| OpenCode | The session store, not a file tree. `opencode debug paths db` names the database, and `opencode api` reads sessions and messages. |
+| OpenCode | The session store, not a file tree. `opencode session list` lists this project's sessions newest first with their ids and titles. `opencode session export <id>` prints one session as JSON: `info` (id, title, `location.directory`, times) and `messages`, where each message has a `type` and either `text` or a `content` array of text, reasoning, and tool parts. `opencode debug paths` prints `db`, the SQLite file behind it. |
+
+A file-based harness stores one file per chat. OpenCode stores them in a database, so use its commands instead of a folder, and skip any session whose `info.location.directory` is not the active workspace.
 
 `worktree-audit.sh` reads a file-based transcript folder with `--transcripts <dir>` or `PSTACK_TRANSCRIPTS_DIR`. Pass the folder from this table. OpenCode has none, so its `LAST_CHAT` column stays `-`.

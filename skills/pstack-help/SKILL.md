@@ -103,7 +103,7 @@ The default answer is `/pstack-mode`, which runs most of the others when its ste
 | Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Find their way around pstack | `/pstack-help` |
 
-If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below. `/recall`, `/automate-me`, `/reflect`, and `/make-bot-ui` are Cursor extras, because they read Cursor transcripts, write under `.cursor/skills/`, or need Cursor Automations. Elsewhere, skip them and say why.
+If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below. `/make-bot-ui` is a Cursor extra, because it builds a Cursor Automations webhook UI. Elsewhere, skip it and say why.
 
 Close calls:
 

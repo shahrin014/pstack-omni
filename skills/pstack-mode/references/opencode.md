@@ -60,7 +60,7 @@ There is no `~/.cursor/rules/` equivalent. OpenCode reads `AGENTS.md` from the p
 
 ## Transcripts
 
-OpenCode keeps sessions in its own store rather than in JSONL transcripts. The [transcript lookup](lookups.md#transcripts) names how to read it. Do not look under another harness's project folders.
+OpenCode keeps sessions in its own store rather than in JSONL transcripts. The [transcript lookup](lookups.md#transcripts) names the store. In short: `opencode session list` gives this project's sessions newest first, and `opencode session export <id>` prints the whole session as JSON: `info.location.directory` names its workspace, and `messages` holds the turns, each user turn's `text` and each assistant turn's `content` parts. Read only sessions whose directory is the active workspace, and skip the current session when mining history. Do not look under another harness's project folders.
 
 ## Cursor-only features
 
@@ -76,4 +76,4 @@ When a step needs one, write one line, `Skipped in OpenCode: <step>. <reason>.`,
 | Plan Mode | The built-in `plan` agent. |
 | `/create-skill` | The [authoring playbook](../playbooks/authoring-a-skill.md). |
 | `cursor-team-kit` skills (`/deslop`, `control-*`) | Use pstack's `unslop` and `no-comments`, and drive the app with a verification skill. |
-| `make-bot-ui`, `automate-me`, `recall`, `reflect` | Cursor extras. Skip installing them; if present, skip each with the line. They read Cursor transcripts, write under `.cursor/skills/`, or need Cursor Automations. |
+| `make-bot-ui` | A Cursor Automations extra. Skip installing it; if present, skip it with the line. It wakes a Cursor Automations Grok Bot over a webhook. |
