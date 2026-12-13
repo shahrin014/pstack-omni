@@ -75,5 +75,5 @@ When a step needs one, write one line, `Skipped in OpenCode: <step>. <reason>.`,
 | `/loop` | A cron or systemd timer that runs `opencode run`, or a loop inside the session. |
 | Plan Mode | The built-in `plan` agent. |
 | `/create-skill` | The [authoring playbook](../playbooks/authoring-a-skill.md). |
-| `cursor-team-kit` skills (`/deslop`, `control-*`) | Use pstack's `unslop` and `no-comments`, and drive the app with a verification skill. |
+| `control-cli`, `control-ui` | Use a verification skill to drive the app. These ship in the `cursor-team-kit` plugin. |
 | `make-bot-ui` | A Cursor Automations extra. Skip installing it; if present, skip it with the line. It wakes a Cursor Automations Grok Bot over a webhook. |

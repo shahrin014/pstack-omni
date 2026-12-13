@@ -63,7 +63,7 @@
     "skills/pstack-help/SKILL.md": {
       "kind": "different",
       "since": "cdc89e73",
-      "why": "Renamed from poteto-help; the install and usage text points at the skills CLI, OpenCode and Claude Code, pstack-mode, and the pstack- collision rule, and names make-bot-ui as the only Cursor extra (rules 1,3,6)."
+      "why": "Renamed from poteto-help; the install and usage text points at the skills CLI, OpenCode and Claude Code, pstack-mode, and the pstack- collision rule, lists the vendored PR and review skills, and names make-bot-ui as the only Cursor extra (rules 1,3,6)."
     },
     "skills/pstack-help/references/prompting.md": {
       "kind": "different",
@@ -78,7 +78,7 @@
     "skills/pstack-mode/SKILL.md": {
       "kind": "different",
       "since": "cdc89e73",
-      "why": "Renamed from poteto-mode; spawns pstack-omni, reads role models from ~/.config/pstack/models.json, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
+      "why": "Renamed from poteto-mode; spawns pstack-omni, reads role models from ~/.config/pstack/models.json, routes deslop, fix-ci, and thermos to the bundled skills, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
     },
     "skills/pstack-mode/playbooks/authoring-a-skill.md": {
       "kind": "different",
@@ -93,7 +93,7 @@
     "skills/pstack-mode/playbooks/autopilot-full.md": {
       "kind": "different",
       "since": "cdc89e73",
-      "why": "Uses a local worktree where cloud agents are absent, falls back to unslop for deslop, and gives /loop a timer or in-session fallback (rule 4)."
+      "why": "Uses a local worktree where cloud agents are absent, uses the bundled deslop skill, and gives /loop a timer or in-session fallback (rule 4)."
     },
     "skills/pstack-mode/playbooks/babysit.md": {
       "kind": "different",
@@ -123,7 +123,7 @@
     "skills/pstack-mode/playbooks/opening-a-pr.md": {
       "kind": "different",
       "since": "cdc89e73",
-      "why": "Falls back to unslop where the cursor-team-kit deslop skill is absent (rule 4)."
+      "why": "Uses the bundled deslop skill instead of the cursor-team-kit plugin (rule 4)."
     },
     "skills/pstack-mode/playbooks/perf-issue.md": {
       "kind": "different",

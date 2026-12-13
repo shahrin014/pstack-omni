@@ -271,11 +271,10 @@ twenty-four short skills, one principle each. `pstack-mode` indexes them inline 
 
 a few things `pstack-mode` references but doesn't bundle:
 
-- `/deslop` and the `deslop` skill ship in the `cursor-team-kit` plugin.
-- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.
+- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in the `cursor-team-kit` plugin.
 - `/create-skill` is a cursor built-in. cursor also ships a built-in `/autopilot` that watches a pr. inside `pstack-mode`, pr-status requests go to the [babysit playbook](./skills/pstack-mode/playbooks/babysit.md) instead.
 
-install `cursor-team-kit` alongside pstack if you want the full set.
+install `cursor-team-kit` alongside pstack if you want `control-cli` and `control-ui`.
 
 ## why are there no planning skills?
 
@@ -299,4 +298,4 @@ to set it up, point an agent at [`FOR_AGENTS.md`](./automations/triage-repro/FOR
 
 ## license
 
-MIT
+MIT. `deslop`, `fix-ci`, `fix-merge-conflicts`, `get-pr-comments`, `make-pr-easy-to-review`, and `what-did-i-get-done` are vendored from [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) under [LICENSE-cursor-team-kit](./LICENSE-cursor-team-kit). `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`, and their two subagents are vendored from [thermos](https://github.com/cursor/plugins/tree/main/thermos) under [LICENSE-thermos](./LICENSE-thermos). Both are MIT, copyright Cursor.

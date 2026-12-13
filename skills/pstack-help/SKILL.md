@@ -85,6 +85,15 @@ The default answer is `/pstack-mode`, which runs most of the others when its ste
 | Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
 | Strip comments before review, using a reviewer that didn't write them | [`/no-comments`](../no-comments/SKILL.md) |
+| Strip AI slop out of code and clean up its style | [`/deslop`](../deslop/SKILL.md) |
+| Fix failing PR checks with focused changes | [`/fix-ci`](../fix-ci/SKILL.md) |
+| Resolve merge conflicts non-interactively and validate the result | [`/fix-merge-conflicts`](../fix-merge-conflicts/SKILL.md) |
+| Summarize the review comments on the active PR | [`/get-pr-comments`](../get-pr-comments/SKILL.md) |
+| Make a PR easy to review without changing its behavior | [`/make-pr-easy-to-review`](../make-pr-easy-to-review/SKILL.md) |
+| Summarize their own commits over a time range | [`/what-did-i-get-done`](../what-did-i-get-done/SKILL.md) |
+| Run a deep branch review with two specialist reviewers | [`/thermos`](../thermos/SKILL.md) |
+| Audit a branch for bugs, breakage, security, and feature leaks | [`/thermo-nuclear-review`](../thermo-nuclear-review/SKILL.md) |
+| Audit a branch for maintainability, structure, and code health | [`/thermo-nuclear-code-quality-review`](../thermo-nuclear-code-quality-review/SKILL.md) |
 | Clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |
 | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/technical-writing`](../technical-writing/SKILL.md) |
 | Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |
@@ -115,7 +124,7 @@ Close calls:
 
 Not in pstack:
 
-- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin. Without it, use **unslop**, **no-comments**, and a verification skill.
+- `control-cli` and `control-ui` ship in the `cursor-team-kit` plugin. Without it, use a verification skill.
 - `/loop` and `/create-skill` are Cursor built-ins. Elsewhere, use a cron or systemd timer or an in-session loop, and the authoring playbook.
 - pstack has no `/orchestrate` skill. If the slash menu shows `/orchestrate`, another plugin provides it.
 
