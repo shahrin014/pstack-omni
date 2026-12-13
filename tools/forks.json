@@ -38,6 +38,11 @@
       "since": "aeca6e93",
       "why": "Resolves the skills and transcript roots through the lookup, runs on any harness with create-skill or the authoring playbook, and asks with a structured-choice question (rules 1,3,4)."
     },
+    "skills/babysit/SKILL.md": {
+      "kind": "added",
+      "since": "22cbb69b",
+      "why": "A standalone entry point for the existing Babysit playbook, so /babysit works outside a pstack-mode run (rules 1,8)."
+    },
     "skills/create-verification-skill/SKILL.md": {
       "kind": "different",
       "since": "308ecd2d",
