@@ -91,6 +91,7 @@ The default answer is `/pstack-mode`, which runs most of the others when its ste
 | Summarize the review comments on the active PR | [`/get-pr-comments`](../get-pr-comments/SKILL.md) |
 | Make a PR easy to review without changing its behavior | [`/make-pr-easy-to-review`](../make-pr-easy-to-review/SKILL.md) |
 | Summarize their own commits over a time range | [`/what-did-i-get-done`](../what-did-i-get-done/SKILL.md) |
+| Watch a PR, fix its CI, and drive it to a mergeable state | [`/babysit`](../babysit/SKILL.md) |
 | Run a deep branch review with two specialist reviewers | [`/thermos`](../thermos/SKILL.md) |
 | Audit a branch for bugs, breakage, security, and feature leaks | [`/thermo-nuclear-review`](../thermo-nuclear-review/SKILL.md) |
 | Audit a branch for maintainability, structure, and code health | [`/thermo-nuclear-code-quality-review`](../thermo-nuclear-code-quality-review/SKILL.md) |

@@ -226,7 +226,7 @@
     "skills/pstack-mode/SKILL.md": {
       "kind": "different",
       "since": "cdc89e73",
-      "why": "Renamed from poteto-mode; spawns pstack-omni, reads role models from ~/.config/pstack/models.json, routes deslop, fix-ci, and thermos to the bundled skills, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
+      "why": "Renamed from poteto-mode; spawns pstack-omni, reads role models from ~/.config/pstack/models.json, routes deslop, fix-ci, babysit, and thermos to the bundled skills, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
     },
     "skills/recall/SKILL.md": {
       "kind": "different",

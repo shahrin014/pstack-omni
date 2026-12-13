@@ -25,7 +25,7 @@ The remaining triggers live only here:
 - Red CI → **fix-ci**. Unresolved conflicts → **fix-merge-conflicts**. Review comments on a PR → **get-pr-comments**.
 - Shipping UI / IDE / CLI → `control-ui` or `control-cli` where the harness has that plugin, or a verification skill where it is absent.
 - A number you measured → **benchmark-checklist**.
-- PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
+- PR status → **babysit**. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
 
