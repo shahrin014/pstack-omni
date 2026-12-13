@@ -38,7 +38,7 @@ in claude code:
 npx skills add shahrin014/pstack-omni -a claude-code -g --skill '*' -y
 ```
 
-the cli installs skills only. `pstack-mode` also delegates to the `pstack-omni` subagent, so install that too. the [setup page](./docs/guide/01-setup.md#install-the-plugin) adds it for opencode, and the [claude code adapter](./docs/harness/claude-code.md) covers the `~/.claude/agents/` version. claude code loads a skill by name, so ask for `/pstack-mode`, and `/setup-pstack` writes your model choices to `~/.config/pstack/models.json` and renders them to `~/.claude/rules/pstack-models.md`.
+the cli installs skills only. `pstack-mode` also delegates to the `pstack-omni` subagent, so install that too. the [setup page](./docs/guide/01-setup.md#install-the-plugin) adds it for opencode, and the [claude code adapter](./docs/harness/claude-code.md) covers the `~/.claude/agents/` version. `/thermos` also uses the `thermo-nuclear-review-subagent` and `thermo-nuclear-code-quality-review-subagent` agents under `agents/`; the adapter installs them, and a manual install copies them next to `pstack-omni`. claude code loads a skill by name, so ask for `/pstack-mode`, and `/setup-pstack` writes your model choices to `~/.config/pstack/models.json` and renders them to `~/.claude/rules/pstack-models.md`.
 
 do not install pstack-claude alongside this fork. both projects register `pstack-` skill and agent ids, so the ids become ambiguous. install one project per harness; a second `pstack-` registration is an installation collision.
 
@@ -230,6 +230,8 @@ pstack also ships the [`pstack-omni`](./agents/pstack-omni.md) subagent as the w
 [`/pstack-mode`](./skills/pstack-mode/SKILL.md) and the [`pstack-omni`](./agents/pstack-omni.md) subagent route through the same wrapper.
 
 pstack also ships [Comment Sicko](./agents/comment-sicko.md), a read-only comment reviewer available as the `comment-sicko` subagent. usually invoke it through [`/no-comments`](./skills/no-comments/SKILL.md), not directly.
+
+[`/thermos`](./skills/thermos/SKILL.md) runs two specialist reviewers, `thermo-nuclear-review-subagent` and `thermo-nuclear-code-quality-review-subagent`, in parallel. each reads its bundled rubric and returns prioritized findings.
 
 ## principles
 

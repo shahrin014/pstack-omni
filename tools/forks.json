@@ -8,12 +8,25 @@
       "skills/poteto-mode": "skills/pstack-mode"
     }
   },
-  "scope": ["agents", "skills"],
+  "scope": [
+    "agents",
+    "skills"
+  ],
   "files": {
     "agents/pstack-omni.md": {
       "kind": "different",
       "since": "7bb169bd",
       "why": "Replaces agents/poteto-agent.md with the harness-neutral pstack-omni delegate and drops the Cursor model line so each harness sets it from the config (rules 2-3)."
+    },
+    "agents/thermo-nuclear-code-quality-review-subagent.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from thermos; reads the bundled rubric and says subagent instead of Task and subagent_type (rules 1,8)."
+    },
+    "agents/thermo-nuclear-review-subagent.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from thermos; reads the bundled rubric and says subagent instead of Task and subagent_type (rules 1,8)."
     },
     "skills/arena/SKILL.md": {
       "kind": "different",
@@ -30,10 +43,30 @@
       "since": "308ecd2d",
       "why": "Writes the generated verification skill under the harness's project skills root instead of .cursor/skills/ (rule 3)."
     },
+    "skills/deslop/SKILL.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from cursor-team-kit and marked explicit-load; removes AI slop from the diff (rules 4,8)."
+    },
     "skills/figure-it-out/SKILL.md": {
       "kind": "different",
       "since": "aeca6e93",
       "why": "Routes to pstack-mode instead of poteto-mode (rename)."
+    },
+    "skills/fix-ci/SKILL.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from cursor-team-kit and marked explicit-load; resolves the active PR and fixes failing checks (rules 4,8)."
+    },
+    "skills/fix-merge-conflicts/SKILL.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from cursor-team-kit and marked explicit-load; resolves conflicts and validates the build (rules 4,8)."
+    },
+    "skills/get-pr-comments/SKILL.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from cursor-team-kit and marked explicit-load; summarizes review comments on the active PR (rules 4,8)."
     },
     "skills/how/SKILL.md": {
       "kind": "different",
@@ -55,15 +88,15 @@
       "since": "89541dec",
       "why": "Marks the skill Cursor-only and names Cursor Automations in the description (rule 4)."
     },
+    "skills/make-pr-easy-to-review/SKILL.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from cursor-team-kit and marked explicit-load; improves reviewability without changing behavior (rules 4,8)."
+    },
     "skills/no-comments/SKILL.md": {
       "kind": "different",
       "since": "aeca6e93",
       "why": "Spawns the comment-sicko subagent without Task or subagent_type and routes to pstack-mode (rules 1, rename)."
-    },
-    "skills/pstack-help/SKILL.md": {
-      "kind": "different",
-      "since": "cdc89e73",
-      "why": "Renamed from poteto-help; the install and usage text points at the skills CLI, OpenCode and Claude Code, pstack-mode, and the pstack- collision rule, lists the vendored PR and review skills, and names make-bot-ui as the only Cursor extra (rules 1,3,6)."
     },
     "skills/pstack-help/references/prompting.md": {
       "kind": "different",
@@ -75,10 +108,10 @@
       "since": "cdc89e73",
       "why": "Gives cron, systemd, or an in-session loop as the fallback where /loop is absent (rule 4)."
     },
-    "skills/pstack-mode/SKILL.md": {
+    "skills/pstack-help/SKILL.md": {
       "kind": "different",
       "since": "cdc89e73",
-      "why": "Renamed from poteto-mode; spawns pstack-omni, reads role models from ~/.config/pstack/models.json, routes deslop, fix-ci, and thermos to the bundled skills, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
+      "why": "Renamed from poteto-help; the install and usage text points at the skills CLI, OpenCode and Claude Code, pstack-mode, and the pstack- collision rule, lists the vendored PR and review skills, and names make-bot-ui as the only Cursor extra (rules 1,3,6)."
     },
     "skills/pstack-mode/playbooks/authoring-a-skill.md": {
       "kind": "different",
@@ -190,6 +223,11 @@
       "since": "cdc89e73",
       "why": "Reads a file-based transcript folder from the lookup via --transcripts or PSTACK_TRANSCRIPTS_DIR instead of a Cursor path (rule 3)."
     },
+    "skills/pstack-mode/SKILL.md": {
+      "kind": "different",
+      "since": "cdc89e73",
+      "why": "Renamed from poteto-mode; spawns pstack-omni, reads role models from ~/.config/pstack/models.json, routes deslop, fix-ci, and thermos to the bundled skills, and says spawn/background/read-only instead of Cursor Task fields (rules 1-2)."
+    },
     "skills/recall/SKILL.md": {
       "kind": "different",
       "since": "aeca6e93",
@@ -214,6 +252,26 @@
       "kind": "different",
       "since": "aeca6e93",
       "why": "Reads the swarm workers role, passes that model on each spawn, says isolated checkout instead of environment: cloud, and drops cloud_base_branch (rules 1-2)."
+    },
+    "skills/thermo-nuclear-code-quality-review/SKILL.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from thermos as the maintainability and code-quality review rubric (rules 4,8)."
+    },
+    "skills/thermo-nuclear-review/SKILL.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from thermos as the deep security and correctness review rubric (rules 4,8)."
+    },
+    "skills/thermos/SKILL.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from thermos; spawns both review subagents in the background and synthesizes their findings, replacing Cursor Task fields (rules 1,4,8)."
+    },
+    "skills/what-did-i-get-done/SKILL.md": {
+      "kind": "added",
+      "since": "6e6a7b6e",
+      "why": "Vendored from cursor-team-kit and marked explicit-load; summarizes authored commits over a time range (rules 4,8)."
     }
   }
 }
